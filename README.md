@@ -35,7 +35,7 @@ con dos condiciones: **entender lo que pide el cliente** (incluido preguntar cua
 
 ### Equipo
 
-Adrián Martín Martínez · Alejandro De Jesús Ramírez · Antonio Sánchez Yébenes · David García ·
+Adrián Martín Martínez · Alejandro De Jesús Ramírez · David García ·
 Diego Miguel · Luis Redrejo Santiago · Mauro San Agustín Alonso
 
 ## Qué hace
