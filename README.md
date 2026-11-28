@@ -104,6 +104,12 @@ Con el inventario real del reto (2.411 bultos y 41 fichas de producto):
 
 Los casos los escribió el propio equipo: miden lo que se probó, no cómo responde a frases nuevas.
 
+## Presentación
+
+Las diapositivas con las que se presentó el proyecto al jurado: [docs/Agerox-presentacion.pdf](docs/Agerox-presentacion.pdf).
+En esta versión pública se ha quitado el vídeo de la demo y se han tapado los datos del inventario y los
+logotipos de empresa, como en el resto del repositorio.
+
 ## Estructura
 
 ```
@@ -113,7 +119,7 @@ app.py       interfaz alternativa en Streamlit (sin voz)
 data/        diccionario, reglas de transformación, criterios por uso y casos de uso
 eval/        casos de evaluación y su ejecución
 tests/       pruebas con un modelo simulado (no necesitan claves ni red)
-docs/        guion de la presentación y de la demo multilingüe
+docs/        presentación (PDF), guion del pitch y de la demo multilingüe
 ```
 
 ## Ejecutarlo

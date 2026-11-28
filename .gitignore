@@ -44,3 +44,6 @@ data/vectores/
 *.xls
 *.docx
 *.npz
+
+# La presentación pública (sin datos del reto) sí se sube
+!docs/Agerox-presentacion.pdf
