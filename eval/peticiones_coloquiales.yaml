@@ -1,0 +1,54 @@
+# Banco de peticiones coloquiales para medir la cobertura del diccionario.
+# `reconoce`: [expresion, valores] que el diccionario debe encontrar en la peticion.
+# Lo comprueba tests/test_diccionario.py (sin red ni IA). Anadir aqui frases reales de los comerciales.
+peticiones:
+  - frase: "Necesito una chapa brillante de 2 mm"
+    reconoce: [["chapa", ["chapa"]], ["brillante", ["BA", "SBA"]]]
+  - frase: "Un rollo de dieciocho ocho satinado de ocho décimas"
+    reconoce: [["rollo", ["bobina"]], ["dieciocho ocho", ["304"]], ["satinado", ["No.4 G180", "No.4 G240", "No.4 G320", "No.4 G400", "Scotch Brite", "HL 240"]], ["ocho decimas", ["0,8 mm"]]]
+  - frase: "fleje de trescientos uno cuarto duro para muelles"
+    reconoce: [["fleje", ["fleje"]], ["trescientos uno", ["301"]], ["cuarto duro", ["1/4 HT"]]]
+  - frase: "Chapa lagrimada para un suelo antideslizante"
+    reconoce: [["chapa lagrimada", ["No.1 L"]], ["antideslizante", ["No.1 L"]]]
+  - frase: "¿Tenéis tubo de 316 de 2 pulgadas?"
+    reconoce: [["tubo", []], ["pulgadas", ["1 in = 25,4 mm"]]]
+  - frase: "planchas de 2 por 1 en inox A4, con papel para que no se rayen"
+    reconoce: [["planchas", ["chapa"]], ["2 por 1", ["1000 x 2000"]], ["inox a4", ["316"]], ["con papel", ["papel"]]]
+  - frase: "Quiero algo que no sea magnético para una cocina"
+    reconoce: [["que no sea magnetico", ["201", "301", "301LN", "304", "304L", "309", "309S", "310S", "314", "316", "316L", "316Ti", "321", "904L"]]]
+  - frase: "un acero refractario para un horno"
+    reconoce: [["refractario", ["309", "309S", "310S", "314"]], ["para un horno", ["309", "309S", "310S", "314"]]]
+  - frase: "lo más barato que tengáis en ferrítico"
+    reconoce: [["ferritico", ["409L", "430", "430Nb", "430Ti", "434", "441", "444", "1.4513", "1.4526"]]]
+  - frase: "chapa espejo de 1 milímetro"
+    reconoce: [["chapa", ["chapa"]], ["espejo", []], ["1 milimetro", ["1 mm"]]]
+  - frase: "una bobina 2B de cuatro y la laminamos a dos"
+    reconoce: [["bobina", ["bobina"]], ["2b", ["2B"]]]
+  - frase: "hay que rebajar el espesor de una bobina N1"
+    reconoce: [["rebajar el espesor", ["laminación"]], ["bobina", ["bobina"]], ["n1", ["No.1"]]]
+  - frase: "cortado a medida en tiras de 200"
+    reconoce: [["cortado a medida", ["corte"]], ["tiras", ["fleje"]]]
+  - frase: "chapa de 3 por 1,5 en 304L mate"
+    reconoce: [["chapa", ["chapa"]], ["3 por 1,5", ["1500 x 3000"]], ["mate", ["2B", "2D"]]]
+  - frase: "dúplex para un depósito, 5 toneladas"
+    reconoce: [["duplex", ["2001", "2101", "2205", "2304"]], ["toneladas", ["1 t = 1.000 kg"]]]
+  - frase: "chapa pulida para una fachada"
+    reconoce: [["chapa", ["chapa"]], ["pulida", ["BA", "SBA", "No.4 G180", "No.4 G240", "No.4 G320", "No.4 G400", "Scotch Brite", "HL 240"]]]
+  - frase: "galga 16 en cuatro treinta"
+    reconoce: [["galga", ["preguntar el espesor en mm"]], ["cuatro treinta", ["430"]]]
+  - frase: "un milímetro y medio, acabado normal"
+    reconoce: [["un milimetro y medio", ["1,5 mm"]], ["acabado normal", ["2B"]]]
+  - frase: "¿cuál es el plazo de entrega y el precio?"
+    reconoce: [["plazo de entrega", []], ["precio", []]]
+  - frase: "chapa galvanizada de 2"
+    reconoce: [["chapa galvanizada", []]]
+  - frase: "algo para soldar sin problemas, en tres dieciséis ele"
+    reconoce: [["para soldar", ["304L", "316L", "321", "316Ti"]], ["tres dieciseis ele", ["316L"]]]
+  - frase: "cuchillos de cocina"
+    reconoce: [["cuchillos", ["420", "420MoV"]]]
+  - frase: "herramientas de corte"
+    reconoce: [["herramientas de corte", ["420", "420MoV"]]]
+  - frase: "satinado grano 240 con film"
+    reconoce: [["satinado", ["No.4 G180", "No.4 G240", "No.4 G320", "No.4 G400", "Scotch Brite", "HL 240"]], ["grano 240", ["No.4 G240"]], ["con film", []]]
+  - frase: "acabado hairline para ascensores"
+    reconoce: [["hairline", ["HL 240"]]]

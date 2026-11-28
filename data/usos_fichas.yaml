@@ -1,0 +1,62 @@
+# USOS -> CRITERIOS SOBRE LAS FICHAS DE ACERINOX (prueba de concepto, 26/11)
+# ---------------------------------------------------------------------------------------------------
+# Qué exige cada uso. El código (asistente/propiedades_fichas.py) lee las 41 fichas, calcula sus datos y
+# devuelve los grados que cumplen, con el dato que lo justifica. Aquí no hay datos de Acerinox: solo criterios.
+#
+# Criterios posibles:
+#   pren_min:   PREN mínimo (Cr + 3,3·Mo + 16·N con la composición MÍNIMA de la ficha).
+#   aplicacion: el grado vale si su sección APLICACIONES contiene alguna de estas raíces (sin tildes).
+# Si un uso lleva los dos, se tienen que cumplir los dos.
+#
+# `expresiones`: palabras completas, sin tildes ni mayúsculas. `fuente`: de dónde sale el criterio.
+# (?) = umbral a confirmar con los mentores antes de darlo por bueno.
+# ---------------------------------------------------------------------------------------------------
+
+- uso: ambiente marino
+  expresiones: [playa, costa, costera, costero, litoral, primera linea, junto al mar, cerca del mar, mar,
+                marino, marina, ambiente marino, salitre, salino, salina, puerto, nautico, nautica]
+  criterio: {pren_min: 23}
+  nota: >-
+    Los cloruros del ambiente marino provocan corrosión por picaduras. Hace falta un PREN alto: con la
+    composición mínima de las fichas, el 304 se queda en 17-18 y el 316L llega a 23. No es para
+    inmersión en agua de mar: eso se consulta aparte.
+  fuente: "PREN (Cr + 3,3·Mo + 16·N), criterio habitual en inoxidables · umbral 23 (?) confirmar con mentor"
+
+- uso: industria alimentaria
+  expresiones: [alimentos, alimentaria, alimentario, alimentacion, comida, lacteos, lactea, bodega,
+                cerveceria, conservera, industria alimentaria]
+  criterio: {aplicacion: [alimentari]}
+  nota: "Grados cuya ficha cita la industria alimentaria o agroalimentaria entre sus aplicaciones."
+  fuente: "sección APLICACIONES de las fichas"
+
+- uso: cocina y menaje
+  expresiones: [cocina, menaje, cuberteria, cubiertos, fregadero, fregaderos, electrodomestico,
+                electrodomesticos, ollas, sartenes]
+  criterio: {aplicacion: [menaje, cuberter, fregader, electrodom]}
+  nota: "Grados cuya ficha cita menaje, cubertería, fregaderos o electrodomésticos."
+  fuente: "sección APLICACIONES de las fichas"
+
+- uso: arquitectura y decoración
+  expresiones: [fachada, fachadas, barandilla, barandillas, pasamanos, decoracion, decorativo, decorativa,
+                arquitectura, arquitectonico, ornamental, revestimiento]
+  criterio: {aplicacion: [arquitect, decora]}
+  nota: "Grados cuya ficha cita usos arquitectónicos o decorativos."
+  fuente: "sección APLICACIONES de las fichas"
+
+- uso: sistemas de escape
+  expresiones: [escape, escapes, tubo de escape, silenciador, catalizador]
+  criterio: {aplicacion: [escape]}
+  nota: "Grados cuya ficha cita sistemas de escape."
+  fuente: "sección APLICACIONES de las fichas"
+
+- uso: hornos y alta temperatura
+  expresiones: [horno, hornos, alta temperatura, altas temperaturas, resistente al calor, quemador, quemadores]
+  criterio: {aplicacion: [horno, altas temperaturas, quemador]}
+  nota: "Grados cuya ficha cita hornos, quemadores o aplicaciones a altas temperaturas."
+  fuente: "sección APLICACIONES de las fichas"
+
+- uso: industria química
+  expresiones: [quimica, quimico, petroquimica, acidos, acido]
+  criterio: {aplicacion: [quimic]}
+  nota: "Grados cuya ficha cita la industria química o petroquímica."
+  fuente: "sección APLICACIONES de las fichas"

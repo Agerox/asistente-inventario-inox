@@ -1,0 +1,385 @@
+# DICCIONARIO COLOQUIAL -> TECNICO
+# ---------------------------------------------------------------------------------------------------
+# Vocabulario: como llama el cliente o el comercial a cada cosa, y a que valores REALES corresponde.
+# Lo usa la herramienta buscar_catalogo (capa exacta: coincidencia de palabras, sin IA).
+# Los USOS concretos ("para escapes", "barandilla junto al mar") no van aqui: salen de las 41 fichas de
+# Acerinox por busqueda vectorial, con la frase de la ficha como evidencia.
+#
+# Reglas (las comprueba tests/test_diccionario.py):
+#   - `valores` existen en el sistema: acabados y temples de asistente/dominio.py, formatos del inventario,
+#     grados que reconoce el catalogo, formatos de chapa que hay en el inventario.
+#   - `expresiones`: sin tildes ni mayusculas (se comparan normalizadas). Si una palabra puede ser dos cosas
+#     («mate» = 2B o 2D) se ponen los dos valores y la nota dice que hay que preguntar.
+#   - `fuente`: de donde sale. (?) = confirmar con el mentor.
+#   - `no_disponible` y `sin_datos` no tienen valores: sirven para que el asistente diga que no, en vez de
+#     buscar algo parecido.
+# Origen: diccionario de la rama `vectorizacion` (catalogo Acerinox V0325, EN 10088-2), fichas, Excel y Word.
+# ---------------------------------------------------------------------------------------------------
+
+acabados:
+  - valores: ["2B"]
+    expresiones: ["dos be", "acabado normal", "acabado estandar", "de laminacion", "laminado en frio", "2b",
+                  "acabado 2b", "skin pass", "liso normal"]
+    nota: "Laminado en frío, recocido y decapado con skin-pass: liso y algo reflectante. El acabado estándar."
+    fuente: "catálogo Acerinox V0325 (código 22)"
+  - valores: ["2D"]
+    expresiones: ["dos de", "mate rugoso", "2d", "acabado 2d", "rugoso"]
+    nota: "Laminado en frío mate y rugoso, sin brillo."
+    fuente: "catálogo Acerinox V0325 (código 10)"
+  - valores: ["BA"]
+    expresiones: ["be a", "recocido brillante", "bright annealed", "2r", "acabado ba", "ba"]
+    nota: "Recocido brillante: muy brillante y reflectante. No es un espejo pulido (No.8), que no hay en inventario."
+    fuente: "catálogo Acerinox V0325 (código 71) · EN 10088-2 (2R)"
+  - valores: ["BA", "SBA"]
+    expresiones: ["brillante", "brillantes", "con brillo", "brillo", "reflectante", "que brille", "bright",
+                  "que refleje", "lucido", "reluciente"]
+    nota: "Acabados brillantes: BA y super BA. Si importa, preguntar cuál."
+    fuente: "catálogo Acerinox V0325 · (?) SBA confirmar con mentor"
+  - valores: ["SBA"]
+    expresiones: ["super ba", "super brillante", "superbrillante", "sba", "extra brillante"]
+    nota: "Variante de BA con brillo superior."
+    fuente: "(?) confirmar con mentor"
+  - valores: ["2D/BA"]
+    expresiones: ["2d/ba", "una cara 2d y otra ba"]
+    nota: "Valor mixto del inventario (2D y BA). Confirmar qué significa antes de ofrecerlo."
+    fuente: "inventario · (?) confirmar con mentor"
+  - valores: ["2B", "2D"]
+    expresiones: ["mate", "mates", "sin brillo", "sin pulir", "opaco", "apagado"]
+    nota: "Acerinox clasifica como mate el 2B (liso, el estándar) y el 2D (rugoso). Preguntar si importa."
+    fuente: "catálogo Acerinox V0325"
+  - valores: ["BA", "SBA", "No.4 G180", "No.4 G240", "No.4 G320", "No.4 G400", "Scotch Brite", "HL 240"]
+    expresiones: ["pulido", "pulida", "pulidos", "acabado pulido"]
+    nota: "«Pulido» es ambiguo: puede ser brillante (BA) o satinado (No.4). Preguntar cuál. Espejo (No.8) no hay."
+    fuente: "catálogo Acerinox V0325"
+  - valores: ["No.1"]
+    expresiones: ["numero uno", "acabado numero uno", "laminado en caliente", "negro decapado", "decapado",
+                  "n1", "no1", "nr.1", "1d", "caliente decapado", "acabado industrial"]
+    nota: "Laminado en caliente, recocido y decapado (1D): rugoso y mate. Espesores gruesos, uso industrial. Es el N1 del Word de reglas."
+    fuente: "catálogo Acerinox V0325 (código 01) · Word de reglas (N1)"
+  - valores: ["No.1 L"]
+    expresiones: ["lagrimada", "chapa lagrimada", "antideslizante", "chapa de lagrima", "chapa estriada",
+                  "chapa de suelo", "chapa de pisar"]
+    nota: "Laminado en caliente con relieve antideslizante. No es un No.1 liso."
+    fuente: "catálogo Acerinox V0325 (código 02) · (?) confirmar «lagrimada» con mentor"
+  - valores: ["No.4 G180", "No.4 G240", "No.4 G320", "No.4 G400", "Scotch Brite", "HL 240"]
+    expresiones: ["satinado", "satinada", "satinados", "satinadas", "cepillado", "cepillada", "esmerilado",
+                  "esmerilada", "brushed", "numero cuatro", "pulido satinado", "n4", "no4", "no.4", "lijado"]
+    nota: "Satinados: No.4 en sus granos, Scotch Brite y hairline. Preguntar el grano si importa."
+    fuente: "catálogo Acerinox V0325 (esmerilado/satinado)"
+  - valores: ["No.4 G180"]
+    expresiones: ["grano 180", "satinado 180", "lija 180", "satinado basto", "grano grueso"]
+    nota: "Satinado de grano basto, rayado visible."
+    fuente: "estándar No.4 · inventario N4-G-180"
+  - valores: ["No.4 G240"]
+    expresiones: ["grano 240", "satinado 240", "lija 240", "satinado normal", "satinado de cocina"]
+    nota: "El satinado más habitual (cocinas, ascensores, mobiliario)."
+    fuente: "estándar No.4 · inventario N4-G-240"
+  - valores: ["No.4 G320"]
+    expresiones: ["grano 320", "satinado 320", "lija 320", "satinado fino"]
+    nota: "Satinado de rayado fino."
+    fuente: "estándar No.4 · inventario N4-G-320"
+  - valores: ["No.4 G400"]
+    expresiones: ["grano 400", "satinado 400", "lija 400", "satinado muy fino", "grano fino"]
+    nota: "El satinado más fino."
+    fuente: "estándar No.4 · inventario N4-G-400"
+  - valores: ["HL 240"]
+    expresiones: ["hairline", "hair line", "rayado largo", "rayado continuo", "efecto pelo", "hl"]
+    nota: "Satinado de rayas largas en una dirección: paneles de ascensor y arquitectura."
+    fuente: "(?) inventario HL (240): confirmar grano"
+  - valores: ["Scotch Brite"]
+    expresiones: ["scotch", "escoch", "scotchbrite", "scotch brite", "scotch brt", "2k"]
+    nota: "Satinado fino con abrasivo Scotch-Brite."
+    fuente: "catálogo Acerinox V0325 (código 52)"
+  - valores: ["EB-D25", "EB-D252", "EB-D42"]
+    expresiones: ["gofrado", "gofrada", "relieve", "con relieve", "texturado", "texturizado", "estampado",
+                  "grabado", "embossed", "con dibujo", "decorado"]
+    nota: "Chapa con dibujo en relieve. Preguntar el dibujo."
+    fuente: "catálogo Acerinox V0325 (2M) · (?) EB-D = 2M"
+
+temples:
+  - valores: ["1/4 HT"]
+    expresiones: ["cuarto duro", "un cuarto duro", "1/4 duro", "quarter hard", "1/4 ht"]
+    nota: "Endurecido 1/4 duro por laminación en frío: muelles y piezas elásticas."
+    fuente: "catálogo Acerinox V0325 (2H)"
+  - valores: ["2/4 HT"]
+    expresiones: ["medio duro", "semiduro", "1/2 duro", "half hard", "2/4 ht"]
+    nota: "Endurecido 1/2 duro."
+    fuente: "catálogo Acerinox V0325 (2H)"
+  - valores: ["3/4 HT"]
+    expresiones: ["tres cuartos duro", "3/4 duro", "three quarter hard", "3/4 ht"]
+    nota: "Endurecido 3/4 duro."
+    fuente: "catálogo Acerinox V0325 (2H)"
+  - valores: ["1/4 HT", "2/4 HT", "3/4 HT"]
+    expresiones: ["duro", "endurecido", "acritud", "templado", "con temple", "elastico", "con muelle"]
+    nota: "Estados endurecidos (temple). Preguntar el grado de dureza."
+    fuente: "catálogo Acerinox V0325 (2H)"
+
+formatos:
+  - valores: ["chapa"]
+    expresiones: ["chapa", "chapas", "plancha", "planchas", "lamina", "laminas", "placa", "placas", "hoja",
+                  "hojas", "sheet", "sheets", "plate", "plates", "chapa cortada", "chapa gruesa", "chapa fina",
+                  "plancha cortada"]
+    nota: "Pieza plana rectangular (espesor x ancho x largo)."
+    fuente: "Word de reglas"
+  - valores: ["bobina"]
+    expresiones: ["bobina", "bobinas", "rollo", "rollos", "coil", "coils", "bobina madre", "bobina entera",
+                  "rollo de chapa"]
+    nota: "Producto plano enrollado (espesor x ancho). Se puede cortar a chapa o a fleje y laminar."
+    fuente: "Word de reglas"
+  - valores: ["fleje"]
+    expresiones: ["fleje", "flejes", "tira", "tiras", "banda", "bandas", "strip", "bobina estrecha",
+                  "rollo estrecho", "cinta", "slit coil", "bobina cortada"]
+    nota: "Banda estrecha (espesor x ancho). En el inventario, bobinas de menos de 300 mm de ancho."
+    fuente: "Word de reglas · (?) frontera de ancho con el mentor"
+
+formatos_chapa:
+  # Solo formatos que existen en el inventario real (ancho x largo, mm)
+  - valores: ["1000 x 2000"]
+    expresiones: ["2 por 1", "dos por uno", "2x1", "1x2", "uno por dos", "1 por 2", "mil por dos mil",
+                  "1000x2000", "2000x1000", "1000 por 2000", "2000 por 1000"]
+    nota: "Formato 1000 x 2000 mm (108 chapas en inventario)."
+    fuente: "inventario"
+  - valores: ["1250 x 2500"]
+    expresiones: ["1250x2500", "2500x1250", "1250 por 2500", "2500 por 1250", "2,5 por 1,25", "1,25 por 2,5",
+                  "2,5x1,25", "1,25x2,5"]
+    nota: "Formato 1250 x 2500 mm (98 chapas en inventario)."
+    fuente: "inventario"
+  - valores: ["1500 x 3000"]
+    expresiones: ["1500x3000", "3000x1500", "1500 por 3000", "3000 por 1500", "3 por 1,5", "1,5 por 3",
+                  "3x1,5", "1,5x3", "tres por uno y medio", "tres por metro y medio"]
+    nota: "Formato 1500 x 3000 mm, el más común (151 chapas en inventario)."
+    fuente: "inventario"
+  - valores: ["1250 x 3000"]
+    expresiones: ["1250x3000", "3000x1250", "1250 por 3000", "3000 por 1250", "3 por 1,25", "1,25 por 3"]
+    nota: "Formato 1250 x 3000 mm (17 chapas en inventario)."
+    fuente: "inventario"
+  - valores: ["914 x 2438"]
+    expresiones: ["3 por 8 pies", "3x8 pies", "3x8", "tres por ocho", "36 x 96 pulgadas", "914x2438"]
+    nota: "Formato imperial 3 x 8 pies = 914 x 2438 mm (2 chapas en inventario)."
+    fuente: "inventario"
+
+grados:
+  - valores: ["304"]
+    expresiones: ["trescientos cuatro", "tres cero cuatro", "18/8", "18-8", "dieciocho ocho", "inox a2", "a2",
+                  "el normal", "el de siempre", "el mas comun", "304 ddq", "304ddq", "aisi 304"]
+    nota: "18/8 = 18 % de cromo y 8 % de níquel. A2 es la clase de tornillería equivalente. DDQ = calidad de embutición profunda (ACX180)."
+    fuente: "EN 10088 / ISO 3506 · ficha ACX120 · inventario (304DDQ)"
+  - valores: ["304L"]
+    expresiones: ["trescientos cuatro ele", "tres cero cuatro ele", "304 bajo carbono", "304 ele", "304 l"]
+    nota: "304 de bajo carbono, para piezas soldadas."
+    fuente: "ficha ACX160"
+  - valores: ["316"]
+    expresiones: ["trescientos dieciseis", "tres dieciseis", "inox a4", "a4", "con molibdeno"]
+    nota: "A4 es la clase de tornillería equivalente."
+    fuente: "ISO 3506 · ficha ACX250"
+  - valores: ["316L"]
+    expresiones: ["trescientos dieciseis ele", "tres dieciseis ele", "316 ele", "316 bajo carbono", "316 l"]
+    nota: "316 de bajo carbono."
+    fuente: "ficha ACX240"
+  - valores: ["316Ti"]
+    expresiones: ["316 titanio", "316 ti", "trescientos dieciseis titanio"]
+    nota: "316 estabilizado con titanio."
+    fuente: "ficha ACX280"
+  - valores: ["301"]
+    expresiones: ["trescientos uno", "tres cero uno"]
+    nota: "Austenítico que endurece mucho en frío."
+    fuente: "ficha ACX100"
+  - valores: ["301LN"]
+    expresiones: ["301 ln", "trescientos uno ele ene"]
+    nota: "301 con nitrógeno y bajo carbono."
+    fuente: "ficha ACX090"
+  - valores: ["201"]
+    expresiones: ["doscientos uno", "dos cero uno", "al manganeso"]
+    nota: "Austenítico al manganeso con menos níquel."
+    fuente: "ficha ACX060"
+  - valores: ["321"]
+    expresiones: ["trescientos veintiuno", "tres dos uno", "321 titanio"]
+    nota: "Austenítico estabilizado con titanio."
+    fuente: "ficha ACX315"
+  - valores: ["309"]
+    expresiones: ["trescientos nueve", "tres cero nueve"]
+    nota: "Austenítico para alta temperatura."
+    fuente: "ficha ACX290"
+  - valores: ["310S"]
+    expresiones: ["trescientos diez", "tres diez", "310", "310 s"]
+    nota: "Refractario."
+    fuente: "ficha ACX350"
+  - valores: ["314"]
+    expresiones: ["trescientos catorce", "tres catorce"]
+    nota: "Refractario."
+    fuente: "ficha ACX325"
+  - valores: ["904L"]
+    expresiones: ["novecientos cuatro", "904 ele", "904 l"]
+    nota: "Austenítico de alta aleación para medios muy corrosivos."
+    fuente: "ficha ACX305"
+  - valores: ["420"]
+    expresiones: ["cuatrocientos veinte", "cuatro veinte"]
+    nota: "Martensítico: cuchillería y herramientas de corte. Hay varias calidades (ACX360, 370, 390, 430)."
+    fuente: "fichas ACX360/370/390/430"
+  - valores: ["430"]
+    expresiones: ["cuatrocientos treinta", "cuatro treinta", "ferritico normal"]
+    nota: "El ferrítico más común."
+    fuente: "ficha ACX500"
+  - valores: ["430Ti"]
+    expresiones: ["430 titanio", "430 ti", "cuatro treinta titanio"]
+    nota: "430 estabilizado con titanio."
+    fuente: "ficha ACX515"
+  - valores: ["441"]
+    expresiones: ["cuatrocientos cuarenta y uno", "cuatro cuarenta y uno"]
+    nota: "Ferrítico estabilizado."
+    fuente: "ficha ACX845"
+  - valores: ["444"]
+    expresiones: ["cuatrocientos cuarenta y cuatro", "cuatro cuarenta y cuatro"]
+    nota: "Ferrítico con molibdeno."
+    fuente: "ficha ACX555"
+  - valores: ["409L"]
+    expresiones: ["cuatrocientos nueve", "cuatro cero nueve", "409"]
+    nota: "Ferrítico para escapes."
+    fuente: "ficha ACX800"
+  - valores: ["2205"]
+    expresiones: ["dos dos cero cinco", "veintidos cero cinco", "duplex 2205"]
+    nota: "El dúplex más común."
+    fuente: "ficha ACX900"
+  - valores: ["2304"]
+    expresiones: ["dos tres cero cuatro", "duplex 2304"]
+    nota: "Dúplex."
+    fuente: "ficha ACX940"
+  - valores: ["2101"]
+    expresiones: ["lean duplex", "duplex pobre", "duplex 2101"]
+    nota: "Dúplex de baja aleación."
+    fuente: "ficha ACX930"
+
+familias:
+  - valores: ["201", "301", "301LN", "304", "304L", "309", "309S", "310S", "314", "316", "316L", "316Ti", "321", "904L"]
+    expresiones: ["austenitico", "austeniticos", "austenitica", "serie 300", "de la serie 300", "cromo niquel"]
+    nota: "Familia austenítica: no magnéticos en estado recocido, buena soldabilidad y conformado."
+    fuente: "carpeta Austeníticos de las fichas"
+  - valores: ["409L", "430", "430Nb", "430Ti", "434", "441", "444", "1.4513", "1.4526"]
+    expresiones: ["ferritico", "ferriticos", "ferritica", "serie 400", "de la serie 400", "sin niquel"]
+    nota: "Familia ferrítica (sin níquel). Incluye el 420 en la serie 400 pero ese es martensítico."
+    fuente: "carpeta Ferríticos de las fichas"
+  - valores: ["420", "420MoV"]
+    expresiones: ["martensitico", "martensiticos", "martensitica", "templable"]
+    nota: "Familia martensítica: se endurece por tratamiento térmico (cuchillería, corte)."
+    fuente: "carpeta Martensíticos de las fichas"
+  - valores: ["2001", "2101", "2205", "2304"]
+    expresiones: ["duplex", "duplexs", "austenoferritico", "austeno ferritico"]
+    nota: "Familia dúplex. El más común es el 2205: preguntar si importa cuál."
+    fuente: "carpeta Duplex de las fichas"
+  - valores: ["309", "309S", "310S", "314"]
+    expresiones: ["refractario", "refractarios", "refractaria"]
+    nota: "Aceros refractarios (alta temperatura)."
+    fuente: "fichas ACX290/340/325/350 («refractario»)"
+
+propiedades:
+  - valores: ["201", "301", "301LN", "304", "304L", "309", "309S", "310S", "314", "316", "316L", "316Ti", "321", "904L"]
+    expresiones: ["no magnetico", "amagnetico", "que no sea magnetico", "que no se pegue al iman",
+                  "que no coja el iman", "antimagnetico", "sin magnetismo"]
+    nota: "Los austeníticos no son magnéticos en estado recocido; deformados en frío (301, 304) pueden serlo algo. No figura en las fichas: es metalurgia general."
+    fuente: "metalurgia general (EN 10088-1) · no está en las fichas"
+  - valores: ["409L", "430", "430Nb", "430Ti", "434", "441", "444", "1.4513", "1.4526", "420", "420MoV"]
+    expresiones: ["magnetico", "que sea magnetico", "que se pegue al iman", "que coja el iman", "con iman"]
+    nota: "Ferríticos y martensíticos son magnéticos (los dúplex también en parte). No figura en las fichas: es metalurgia general."
+    fuente: "metalurgia general (EN 10088-1) · no está en las fichas"
+  - valores: ["309", "309S", "310S", "314"]
+    expresiones: ["alta temperatura", "mucha temperatura", "aguante temperatura", "resistente al calor",
+                  "para hornos", "para horno", "para un horno", "dentro de un horno", "calor extremo", "que no se oxide con el calor"]
+    nota: "Refractarios según sus fichas. Para escapes hay ferríticos específicos: consultar el catálogo por uso."
+    fuente: "fichas ACX290/340/325/350"
+  - valores: ["304L", "316L", "321", "316Ti"]
+    expresiones: ["para soldar", "soldable", "que se pueda soldar", "piezas soldadas", "construccion soldada"]
+    nota: "Bajo carbono (L) o estabilizados: sin sensibilización al soldar. Otros austeníticos también se sueldan bien: ver ficha."
+    fuente: "fichas ACX160/240/315/280"
+  - valores: ["304", "430"]
+    expresiones: ["para embutir", "embuticion", "embutir", "embutido", "embuticion profunda"]
+    nota: "Fichas de embutición: ACX180/ACX140 (304) y ACX490/ACX500 (430)."
+    fuente: "fichas ACX180/140/490/500"
+  - valores: ["420", "420MoV"]
+    expresiones: ["herramientas de corte", "cuchillos", "cuchillo", "cuchilleria", "navajas", "bisturi"]
+    nota: "Martensíticos: cuchillería y herramientas de corte según sus fichas."
+    fuente: "fichas ACX360/370/380/390/430"
+  - valores: ["304L"]
+    expresiones: ["criogenico", "criogenica", "muy bajo cero", "temperaturas bajo cero", "nitrogeno liquido"]
+    nota: "Aplicaciones criogénicas según la ficha del 304L."
+    fuente: "fichas ACX150/160/200"
+
+operaciones:
+  - valores: ["corte"]
+    expresiones: ["cortar", "corte", "cortado", "cortada", "a medida", "cortado a medida", "cizallar", "cizalla",
+                  "partir", "trocear", "slitter", "slitear", "cortar en tiras", "cortar a largo", "sacar chapas"]
+    nota: "Corte: chapa → chapa o fleje; bobina → chapa o fleje. Mismo grado, acabado y espesor; solo reduce medidas."
+    fuente: "Word de reglas (1. Corte)"
+  - valores: ["laminación"]
+    expresiones: ["laminar", "laminacion", "rebajar espesor", "rebajar el espesor", "reducir espesor",
+                  "reducir el espesor", "adelgazar", "bajar de espesor", "hacerla mas fina", "mas fino"]
+    nota: "Laminación: solo bobinas 2B o N1 (No.1), resultado 2B, reducción de espesor entre el 50 % y el 75 %."
+    fuente: "Word de reglas (2. Laminación)"
+  - valores: ["sustitución de dimensiones"]
+    expresiones: ["otra medida", "medida parecida", "medida alternativa", "otro formato", "medida similar",
+                  "lo que tengais parecido"]
+    nota: "Solo chapas, mismo grado, acabado y espesor, y solo si no hay la medida pedida."
+    fuente: "Word de reglas (3. Sustitución de dimensiones)"
+
+atributos:
+  - valores: ["papel"]
+    expresiones: ["con papel", "papel interfoliado", "interfoliado", "papel entre chapas", "protegido",
+                  "con proteccion", "que no se raye", "sin rayar"]
+    nota: "Columna Paper del inventario: papel interfoliado entre chapas o espiras. Se puede filtrar con con_papel."
+    fuente: "inventario (columna Paper)"
+
+unidades:
+  - valores: ["1 t = 1.000 kg"]
+    expresiones: ["tonelada", "toneladas", "tn", "tm", "tons"]
+    nota: "Las herramientas trabajan en kg."
+    fuente: "SI"
+  - valores: ["1 décima = 0,1 mm"]
+    expresiones: ["decima", "decimas"]
+    nota: "En el sector, «ocho décimas» = 0,8 mm de espesor."
+    fuente: "uso habitual del sector"
+  - valores: ["1 in = 25,4 mm"]
+    expresiones: ["pulgada", "pulgadas", "inch", "inches"]
+    nota: "Convertir a mm y decir la conversión."
+    fuente: "SI"
+  - valores: ["1 ft = 304,8 mm"]
+    expresiones: ["pies", "feet", "ft"]
+    nota: "Convertir a mm y decir la conversión."
+    fuente: "SI"
+  - valores: ["preguntar el espesor en mm"]
+    expresiones: ["galga", "calibre", "gauge"]
+    nota: "La galga es un número de una tabla, no milímetros, y hay varias tablas: pedir el espesor en mm."
+    fuente: "uso habitual del sector"
+
+no_disponible:
+  - expresiones: ["tubo", "tubos", "tuberia", "tuberias", "barra", "barras", "redondo", "redondos", "perfil",
+                  "perfiles", "angulo", "angulos", "angular", "pletina", "pletinas", "malla", "alambre", "viga",
+                  "vigas", "chapa perforada", "chapa expandida", "pipe", "tube", "bar"]
+    nota: "El inventario solo tiene productos planos: bobina, chapa y fleje. No hay tubos, barras ni perfiles."
+    fuente: "inventario"
+  - expresiones: ["aluminio", "galvanizado", "galvanizada", "acero al carbono", "acero negro", "hierro",
+                  "cobre", "laton", "corten", "acero corten", "zinc", "chapa galvanizada"]
+    nota: "Solo hay acero inoxidable (y los grados del catálogo de Acerinox)."
+    fuente: "inventario · catálogo"
+  - expresiones: ["espejo", "pulido espejo", "acabado espejo", "no.8", "n8", "efecto espejo", "mirror"]
+    nota: "No hay acabado espejo (No.8) en el inventario. Lo más brillante es BA o SBA, que no son espejo."
+    fuente: "inventario"
+  - expresiones: ["pintado", "pintada", "lacado", "lacada", "prelacado", "color", "de color", "coloreado"]
+    nota: "No hay inoxidable pintado ni de color en el inventario."
+    fuente: "inventario"
+
+sin_datos:
+  - expresiones: ["precio", "precios", "barato", "barata", "economico", "economica", "coste", "costo",
+                  "mas barato", "lo mas economico", "cuanto cuesta", "euros"]
+    nota: "El inventario no tiene precios: no compares ni recomiendes por precio. El precio lo da el comercial en la oferta."
+    fuente: "inventario"
+  - expresiones: ["plazo", "plazo de entrega", "cuando llega", "cuando estaria", "entrega", "transporte"]
+    nota: "No hay datos de plazos ni de transporte en el inventario."
+    fuente: "inventario"
+  - expresiones: ["almacen", "almacenes", "donde esta", "ubicacion", "en que almacen"]
+    nota: "El inventario no indica almacén ni ubicación de los bultos."
+    fuente: "inventario"
+  - expresiones: ["film", "con film", "plastico protector", "film protector", "plastificado", "pvc"]
+    nota: "El inventario solo indica papel interfoliado (columna Paper), no film plástico."
+    fuente: "inventario"
+  - expresiones: ["certificado", "certificado 3.1", "colada", "numero de colada", "trazabilidad del lote"]
+    nota: "El inventario no tiene certificados ni coladas. Las fichas sí indican normas y homologaciones del grado."
+    fuente: "inventario · fichas (especificaciones)"

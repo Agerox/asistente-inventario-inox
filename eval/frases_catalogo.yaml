@@ -1,0 +1,59 @@
+# Banco de frases coloquiales para medir la busqueda vectorial del catalogo.
+# `aceptables`: Euronormas cuya ficha de Acerinox recoge ese uso o propiedad (seccion APLICACIONES,
+# CORROSION, OXIDACION...). Un acierto top-1 = el primer grado devuelto es aceptable.
+# `sin_respuesta: true` = no hay grado correcto (sirve para ver como puntua una frase absurda).
+frases:
+  - frase: "para fregaderos y menaje de cocina"
+    aceptables: ["1.4301", "1.4016", "1.4372", "1.4310"]
+  - frase: "lo quiere para el tubo de escape de un coche"
+    aceptables: ["1.4512", "1.4509", "1.4510", "1.4513", "1.4526", "1.4511", "1.4113", "1.4541", "1.4828"]
+  - frase: "va dentro de un horno que trabaja a mucha temperatura"
+    aceptables: ["1.4845", "1.4841", "1.4833", "1.4828"]
+  - frase: "para fabricar cuchillos"
+    aceptables: ["1.4021", "1.4028", "1.4031", "1.4034", "1.4116"]
+  - frase: "discos de freno"
+    aceptables: ["1.4021", "1.4034", "1.4028"]
+  - frase: "planta química y petroquímica"
+    aceptables: ["1.4401", "1.4404", "1.4432", "1.4435", "1.4571", "1.4539", "1.4462", "1.4362", "1.4307"]
+  - frase: "una barandilla en primera línea de playa, agua salada"
+    aceptables: ["1.4401", "1.4404", "1.4432", "1.4435", "1.4571", "1.4539", "1.4462", "1.4362", "1.4162", "1.4482", "1.4521"]
+  - frase: "depósitos y tanques de almacenamiento"
+    aceptables: ["1.4162", "1.4362", "1.4462", "1.4482"]
+  - frase: "aplicaciones criogénicas a muy baja temperatura"
+    aceptables: ["1.4307", "1.4306", "1.4301"]
+  - frase: "para hacer muelles"
+    aceptables: ["1.4310", "1.4318"]
+  - frase: "cajas de ferrocarril y de tráiler"
+    aceptables: ["1.4310", "1.4318"]
+  - frase: "paneles solares y equipos de agua caliente"
+    aceptables: ["1.4521"]
+  - frase: "tambor de lavadora"
+    aceptables: ["1.4510"]
+  - frase: "electrodomésticos"
+    aceptables: ["1.4016", "1.4301", "1.4513", "1.4526", "1.4113", "1.4509", "1.4510"]
+  - frase: "industria del papel"
+    aceptables: ["1.4539", "1.4162", "1.4362", "1.4462"]
+  - frase: "resistencias eléctricas"
+    aceptables: ["1.4833", "1.4841", "1.4845", "1.4541"]
+  - frase: "instrumental quirúrgico y dental"
+    aceptables: ["1.4028", "1.4021", "1.4034"]
+  - frase: "embutición profunda"
+    aceptables: ["1.4301"]
+  - frase: "industria alimentaria"
+    aceptables: ["1.4301", "1.4404", "1.4401", "1.4432", "1.4435", "1.4571", "1.4310", "1.4482", "1.4362", "1.4521"]
+  - frase: "quemadores de cocinas domésticas"
+    aceptables: ["1.4509"]
+  - frase: "fondo de una olla para inducción"
+    aceptables: ["1.4511"]
+  - frase: "piezas soldadas sin tratamiento térmico posterior"
+    aceptables: ["1.4307", "1.4306", "1.4404", "1.4432", "1.4435", "1.4541", "1.4571", "1.4509", "1.4512"]
+  - frase: "algo económico con poco níquel para mobiliario de catering"
+    aceptables: ["1.4372"]
+  - frase: "intercambiadores de calor"
+    aceptables: ["1.4301", "1.4539", "1.4521", "1.4462"]
+  - frase: "estructuras y pasarelas"
+    aceptables: ["1.4482", "1.4162", "1.4318"]
+  - frase: "de color rojo"
+    sin_respuesta: true
+  - frase: "acero 999"
+    sin_respuesta: true

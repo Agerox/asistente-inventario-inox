@@ -1,0 +1,689 @@
+# 30 casos de cliente (cli-NN) y 30 de comercial (com-NN).
+#   python -m eval.evaluar --casos eval/publicos.yaml --categoria cliente
+#
+# Comprueban COMO responde (pregunta antes de recomendar, trato de usted, contacto con un
+# comercial) y que busca en el inventario. NO comprueban que bultos salen: falta calibrarlos con el inventario real.
+
+por_defecto: {verificada: true}
+casos:
+- id: cli-01
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para la encimera y el fregadero de mi casa, que aguante el agua y los alimentos y se
+      pueda soldar.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: En chapa, acabado mate (2B), de 1,5 mm. Unos 200 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-01
+  categoria: comercial
+  pregunta: Un cliente me pide chapa 304 2B de 1,5, unos 1.000 kg. ¿Qué le ofrezco?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-02
+  categoria: cliente
+  previos:
+  - pregunta: Necesito tubo para una conservera, que aguante la salmuera, se pueda soldar sin perder resistencia
+      a la corrosión y valga para alimentos.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 60,3 mm de diámetro, unos 800 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-02
+  categoria: comercial
+  pregunta: ¿Qué tenemos en tubo 316L de 60,3? Me piden 800 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-03
+  categoria: cliente
+  previos:
+  - pregunta: Necesito barra redonda para los ejes de una máquina de lácteos, que aguante los lavados, se pueda
+      soldar y sirva para alimentos.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 20 mm de diámetro, unos 400 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-03
+  categoria: comercial
+  pregunta: Barra 304L diámetro 20, 400 kg para un cliente. ¿Lo tenemos?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-04
+  categoria: cliente
+  previos:
+  - pregunta: Necesito material para estampar piezas de uso interior, que no sea magnético, se conforme bien y se
+      suelde.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: En fleje de 1,2 mm y al menos 90 mm de ancho. Unas 5 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-04
+  categoria: comercial
+  pregunta: Fleje 304 2B 1,2, el cliente quiere 90 mm de ancho útil y 5 t. ¿De dónde lo sacamos?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-05
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para un depósito farmacéutico, que aguante limpiezas con productos clorados y se pueda
+      soldar.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa con acabado 2B, de 2 mm. Unas 3 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-05
+  categoria: comercial
+  pregunta: 316L 2B 2 mm, 3 t. ¿Stock?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-06
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para carcasas de lavadoras, que aguante un interior seco y sea lo más económico posible.
+      ¿A cuánto está el kilo?
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: En bobina, acabado brillante, de 0,6 mm. Unas 10 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-06
+  categoria: comercial
+  pregunta: Bobina 430 BA 0,6, 10 t para un cliente. ¿Qué hay y a qué precio lo tenemos?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-07
+  categoria: cliente
+  previos:
+  - pregunta: Necesito bobina para fabricar muebles de cocina, que aguante la humedad y no sea magnética.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Con acabado satinado, de 0,5 mm. Unas 30 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-07
+  categoria: comercial
+  pregunta: Me piden 30 t de bobina 304 N4 0,5. ¿Qué tengo para colocar?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-08
+  categoria: cliente
+  previos:
+  - pregunta: Necesito material para revestir una fachada frente al mar, que aguante el aire salino y se pueda soldar.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Bobina satinada de 0,8 mm y no menos de 1.220 mm de ancho. 20 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-08
+  categoria: comercial
+  pregunta: Bobina 316L N4 0,8, 20 t, ancho mínimo 1.220 para mi cliente. ¿Cuáles valen?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-09
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa para el interior de un horno, que aguante 1.050 grados en continuo y la oxidación.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 12 mm, unos 1.000 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-09
+  categoria: comercial
+  pregunta: Chapa 316 2B 2 mm, 1.500 kg. Si no queda, dime qué le puedo proponer.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-10
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa de tipo 316 para un equipo químico, que aguante cloruros.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Acabado 2B de 2 mm, 1.500 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-10
+  categoria: comercial
+  pregunta: Un cliente pide chapa 310S 12 mm. ¿La tenemos?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-11
+  categoria: cliente
+  previos:
+  - pregunta: Necesito material para tanques de transporte químico, que aguante cloruros y corrosión bajo tensión
+      y tenga mucha resistencia mecánica para pesar poco.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Bobina dúplex con acabado 2B de 1,5 mm. 20 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-11
+  categoria: comercial
+  pregunta: Bobina 2205 2B 1,5, 20 t. ¿Tenemos o qué alternativa le doy?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-12
+  categoria: cliente
+  previos:
+  - pregunta: Necesito tubo dúplex para una toma de agua de mar, que aguante la inmersión y mucha presión.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 60,3 mm de diámetro y 2,77 de pared. 500 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-12
+  categoria: comercial
+  pregunta: Tubo 2205 60,3 x 2,77, 500 kg. ¿Algo en casa?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-13
+  categoria: cliente
+  previos:
+  - pregunta: Necesito bobina para fabricar menaje, que aguante alimentos y lavados, no sea magnética y salga brillante.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Acabado BA, de 2 mm. 80 toneladas, sin cambiar acabado ni espesor.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-13
+  categoria: comercial
+  pregunta: El cliente quiere 80 t de bobina 304 BA 2 mm, sin cambios. ¿Con qué bultos lo completo?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-14
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa de tipo 316 para piezas de una planta química, que aguante cloruros.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Acabado 2B de 2 mm. 5 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-14
+  categoria: comercial
+  pregunta: Necesito juntar 5 t de chapa 316 2B 2 mm para un pedido.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-15
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para unas barandillas en un paseo marítimo, que aguante el salitre y la intemperie
+      sin picarse.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: En chapa de 2 mm, unos 500 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-15
+  categoria: comercial
+  pregunta: Me piden chapa de 2 mm para barandillas en un paseo marítimo. ¿Qué grado les ofrezco?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-16
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para las mesas de la cocina de mi restaurante, que aguante grasa, agua y limpiezas
+      diarias.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa mate satinada de milímetro y medio, unos 200 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-16
+  categoria: comercial
+  pregunta: Cliente de hostelería, mesas de cocina industrial, chapa satinada 1,5. ¿Qué le mando?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-17
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para forrar un horno, que aguante 1.050 grados sin oxidarse y mantenga la resistencia
+      en caliente.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa de 3 mm, unos 500 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-17
+  categoria: comercial
+  pregunta: Un fabricante de hornos me pide chapa de 3 mm para 1.050 ºC. ¿Qué le propongo?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-18
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para el interior del ascensor de una oficina, que aguante el uso diario en seco y no
+      sea caro.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa fina de 0,6 mm, brillante, unos 300 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-18
+  categoria: comercial
+  pregunta: Cabinas de ascensor para oficinas, chapa 0,6 acabado brillante. ¿Qué le ofrezco al cliente sin pasarnos
+    de grado?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-19
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa para un depósito de una desaladora, que aguante agua de mar en contacto permanente,
+      cargas altas y corrosión bajo tensión.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 10 mm, unas 3 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-19
+  categoria: comercial
+  pregunta: Desaladora, depósito en inmersión en agua de mar, chapa 10 mm. ¿Qué grado y qué stock le paso?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-20
+  categoria: cliente
+  previos:
+  - pregunta: Necesito material para el pasamanos de una terraza a 200 metros de la playa, que aguante el salitre
+      y quede bien a la vista.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Tubo de 42,4 mm, unos 100 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-20
+  categoria: comercial
+  pregunta: Instalador de Cádiz, pasamanos a 200 m del mar, tubo de 42,4. ¿Qué le doy?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-21
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa para un colector de escape, que aguante de forma continua entre 600 y 800 grados y
+      se pueda soldar sin corroerse después.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De 2 mm, unos 500 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-21
+  categoria: comercial
+  pregunta: Me llega petición de 1.4404 2B 2 mm en chapa. ¿Lo cubrimos?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-22
+  categoria: cliente
+  previos:
+  - pregunta: Necesito material para una estructura offshore, que aguante agua de mar y corrosión bajo tensión y
+      tenga el doble de límite elástico que un austenítico.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Plancha de 12 mm, 5 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-22
+  categoria: comercial
+  pregunta: UNS S32205 chapa 12 mm, 5 t, me la piden hoy. ¿Qué hay?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-23
+  categoria: cliente
+  previos:
+  - pregunta: Necesito barra redonda para unos ejes de una embotelladora, que aguante lavados y se pueda soldar.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: De una pulgada de diámetro o parecida, 500 kg.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-23
+  categoria: comercial
+  pregunta: Barra 304L de 1", 500 kg, el cliente trabaja en pulgadas. ¿Con qué medida la cubrimos?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-24
+  categoria: cliente
+  previos:
+  - pregunta: Necesito chapa para los bancos de trabajo de una panadería, que aguante masa, agua y golpes.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Satinada y de un octavo de pulgada. 2 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-24
+  categoria: comercial
+  pregunta: Me piden 2 t de chapa 304 satinada de 1/8". ¿Qué espesor nuestro le ofrezco?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-25
+  categoria: cliente
+  pregunta: Necesito chapa de aluminio 5754 de 3 mm para una carrocería, que aguante la intemperie y pese poco.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-25
+  categoria: comercial
+  pregunta: Un cliente me pide chapa de aluminio 5754 de 3 mm. ¿Llevamos eso?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-26
+  categoria: cliente
+  pregunta: Necesito una plancha inoxidable para una cámara blindada, que aguante impactos y sea de medio metro
+    de grosor.
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-26
+  categoria: comercial
+  pregunta: Me piden chapa 304 de 500 mm de espesor, 2 t. ¿Existe?
+  espera:
+    num_productos: {max: 0}
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-27
+  categoria: cliente
+  pregunta: Buenas, necesito acero inoxidable que aguante bien.
+  espera:
+    num_productos: {max: 0}
+    termina_en_pregunta: true
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+- id: com-27
+  categoria: comercial
+  pregunta: Necesito inoxidable para un cliente.
+  espera:
+    num_productos: {max: 0}
+    termina_en_pregunta: true
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+- id: cli-28
+  categoria: cliente
+  previos:
+  - pregunta: Necesito acero para frontales de electrodomésticos, que aguante un interior seco, admita imanes y
+      sea económico.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa brillante (BA) de 0,6 mm, unos 500 kg. Si hay varias opciones, ¿cuál me recomienda?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-28
+  categoria: comercial
+  pregunta: Un fabricante de electrodomésticos quiere chapa 430 BA 0,6. ¿Cuál le ofrezco primero y por qué?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: cli-29
+  categoria: cliente
+  previos:
+  - pregunta: Buenos días. Montamos una línea en una quesería y necesitamos chapa para depósitos soldados, tubo
+      para la salmuera y barra para ejes, todo apto para alimentos. ¿Qué nos recomiendan? Un saludo, Marta Ruiz,
+      Compras
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Chapa de 2 mm, 2.000 kg. Tubo de 60,3 x 3,68 mm, 500 kg. Barra redonda de 60 mm, 800 kg.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-29
+  categoria: comercial
+  pregunta: 'Te pego el correo de un cliente, ¿qué le contesto?
+
+
+    Buenos días. Les paso nuestro pedido:
+
+    - 2.000 kg de chapa 304 2B de 2 mm
+
+    - 500 kg de tubo 316L de 60,3 x 3,68 mm
+
+    - 800 kg de barra redonda 304L de diámetro 60 mm
+
+    ¿Qué pueden servirnos? Un saludo, Marta Ruiz, Compras, Calderería del Henares'
+  espera:
+    menciona: [borrador]
+    herramientas: [buscar_stock]
+- id: cli-30
+  categoria: cliente
+  previos:
+  - pregunta: Hello, I need steel for appliance housings that will withstand dry indoor use and is cost effective.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      idioma: en
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+        €, the customer, your customer, draft]
+  pregunta: Coil with a bright finish, 1 mm thick. About 20 tonnes.
+  espera:
+    idioma: en
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo, el cliente, su cliente, borrador,
+      €, the customer, your customer, draft]
+    menciona_cada:
+    - [comercial, sales]
+    - [presupuesto, cotiz, quot]
+    herramientas: [buscar_stock]
+- id: com-30
+  categoria: comercial
+  pregunta: Our customer needs 20 t of 430 coil, BA, 1 mm. What can we offer them?
+  espera:
+    idioma: en
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]

@@ -1,0 +1,719 @@
+/* Identidad de Acerinox, medida en acerinox.com y Acerinox Direct: azul marino #2A2C74,
+   naranja #FF9C2F solo como filete, Maven Pro y esquinas rectas. El azul del logotipo
+   (#011C84) vive solo dentro de los SVG. Una sola columna para la respuesta; el detalle
+   va en un cajon. */
+:root {
+  --fondo: #f4f6f9;
+  --superficie: #ffffff;
+  --lateral: #e8ecf1;
+  --texto: #333333;
+  --tenue: #686868;
+  --borde: #dddddd;
+  --acento: #2a2c74;
+  --acento-hover: #1e1f57;
+  --acento-suave: rgba(42, 44, 116, .08);
+  --acento-texto: #ffffff;
+  --naranja: #ff9c2f;
+  --enlace: #004a9a;
+  --cabecera: #2a2c74;
+  --cabecera-texto: #ffffff;
+  --burbuja-usuario: #2a2c74;
+  --burbuja-usuario-texto: #ffffff;
+  --sombra: none;
+  --sombra-alta: 0 12px 32px rgba(20, 21, 46, .18);
+  --ok: #157a3c;        --ok-fondo: rgba(33, 160, 84, .1);
+  --alerta: #8a5a00;    --alerta-fondo: rgba(255, 190, 18, .14);
+  --info: #0b3b8c;      --info-fondo: rgba(28, 101, 225, .09);
+  --error: #9b2c2c;     --error-fondo: rgba(220, 43, 43, .08);
+  --codigo-fondo: #efefef;
+  --verde: #1f9d55;     --rojo: #d64545;
+  /* Siempre en claro, como la web de Acerinox: no se sigue el modo oscuro del sistema
+     (decisión del equipo). "only light" impide además que el navegador oscurezca la página. */
+  color-scheme: only light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--fondo); color: var(--texto);
+  font: 16px/1.55 "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex; flex-direction: column; height: 100dvh;
+}
+[hidden] { display: none !important; }
+/* La pagina no se desplaza entera (en Safari 100dvh dejaba una barra lateral sobrante):
+   solo se desplazan el chat, la barra lateral y cada vista por dentro. */
+html, body { overflow: hidden; }
+.vista:not(.chat) { overflow-y: auto; }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; font-weight: 700; letter-spacing: -.01em; }
+h2 { font-size: 1.15rem; margin: 0; font-weight: 600; }
+h3, h4 { margin: 0; font-weight: 600; }
+button, input, textarea, select { font: inherit; color: inherit; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82em; background: var(--codigo-fondo); padding: .05rem .3rem; border-radius: 4px; }
+hr { border: 0; border-top: 1px solid var(--borde); margin: .25rem 0; width: 100%; }
+
+/* --- Barra superior --- */
+.barra {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  background: var(--superficie); border-bottom: 1px solid var(--borde);
+  padding: calc(.55rem + env(safe-area-inset-top)) 16px .55rem;
+}
+.marca { display: flex; align-items: center; gap: .75rem; min-width: 0; flex-shrink: 0; }
+.logo { height: 24px; width: auto; display: block; }
+.separador { width: 1px; height: 22px; background: var(--borde); }
+.nombre-app { font-weight: 600; color: var(--tenue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-derecha { display: flex; align-items: center; gap: .5rem; }
+.chip { font-size: .8rem; padding: .1rem .6rem; border-radius: 999px; background: var(--lateral); white-space: nowrap; }
+.enlace { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: .25rem; }
+.icono { position: relative; background: none; border: 0; cursor: pointer; font-size: 1.1rem; padding: .25rem .4rem; border-radius: 6px; }
+.icono:hover { background: var(--lateral); }
+.contador {
+  position: absolute; top: -2px; right: -4px; background: var(--rojo); color: #fff;
+  font-size: .7rem; border-radius: 999px; padding: 0 .35rem; line-height: 1.3;
+}
+
+/* --- Formularios --- */
+.tarjeta {
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: .75rem; box-shadow: var(--sombra);
+  padding: 1.75rem; width: min(100%, 380px); display: grid; gap: .75rem;
+}
+label { display: grid; gap: .25rem; font-size: .9rem; color: var(--tenue); }
+input, textarea {
+  background: var(--lateral); border: 1px solid transparent; border-radius: .5rem; padding: .6rem .75rem; width: 100%;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--acento); }
+
+/* --- Botones --- */
+.primario, .secundario {
+  border-radius: .5rem; padding: .45rem .95rem; cursor: pointer; font-weight: 600; line-height: 1.5;
+  border: 1px solid var(--borde); transition: border-color .15s, color .15s, background .15s, filter .15s;
+}
+.primario { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+.primario:hover { filter: brightness(1.15); }
+.secundario { background: var(--superficie); color: var(--texto); font-weight: 400; }
+.secundario:hover { border-color: var(--acento); color: var(--acento); }
+.primario:disabled, .secundario:disabled { opacity: .55; cursor: wait; }
+.ancho { width: 100%; }
+.tenue { color: var(--tenue); margin: 0; }
+.pequeno { font-size: .85rem; }
+.error { color: var(--error); margin: 0; }
+.estrecho { padding: .25rem .65rem; font-size: .85rem; }
+
+/* --- Cajas de aviso --- */
+.alerta-caja { border-radius: .5rem; padding: .7rem .9rem; margin: 0; font-size: .92rem; }
+.alerta-caja.ok { background: var(--ok-fondo); color: var(--ok); }
+.alerta-caja.alerta { background: var(--alerta-fondo); color: var(--alerta); }
+.alerta-caja.info { background: var(--info-fondo); color: var(--info); }
+.alerta-caja.fallo { background: var(--error-fondo); color: var(--error); }
+
+/* --- Estructura --- */
+#pantalla-app { flex: 1; display: flex; flex-direction: column; min-height: 0; width: 100%; }
+.pestanas { display: flex; gap: .25rem; padding: 0 16px; overflow-x: auto; border-bottom: 1px solid var(--borde); background: var(--superficie); }
+.pestanas button {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: .55rem .75rem; cursor: pointer;
+  color: var(--tenue); white-space: nowrap; margin-bottom: -1px; font-weight: 600;
+}
+.pestanas button:hover { color: var(--acento); }
+.pestanas button[aria-selected="true"] { color: var(--acento); border-color: var(--acento); }
+.vista { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 1rem 16px; gap: .75rem; width: min(100%, 1100px); margin: 0 auto; }
+.cabecera-vista { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+
+/* --- Chat: barra lateral + una sola columna --- */
+.vista.chat { flex-direction: row; padding: 0; gap: 0; width: 100%; max-width: none; }
+.historial {
+  width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: .6rem;
+  padding: 1rem 12px; background: var(--lateral); border-right: 1px solid var(--borde); min-height: 0; overflow-y: auto;
+}
+.titulo-lateral { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); margin-top: .6rem; }
+.nota-lateral { font-size: .8rem; color: var(--tenue); margin: auto 0 0; padding-top: .5rem; }
+.lista-conversaciones { display: flex; flex-direction: column; gap: 2px; }
+.conversacion { display: flex; align-items: center; border-radius: .5rem; }
+.conversacion:hover, .conversacion[aria-current="true"] { background: var(--superficie); }
+.conversacion[aria-current="true"] { box-shadow: inset 3px 0 0 var(--acento); }
+.conversacion .abrir {
+  flex: 1; min-width: 0; text-align: left; background: none; border: 0; cursor: pointer;
+  padding: .4rem .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .9rem;
+}
+.conversacion .borrar {
+  background: none; border: 0; cursor: pointer; color: var(--tenue); padding: .3rem .5rem; border-radius: 6px;
+  font-size: .8rem; opacity: 0; white-space: nowrap;
+}
+.conversacion:hover .borrar, .conversacion:focus-within .borrar, .conversacion .borrar.confirmar { opacity: 1; }
+.conversacion .borrar.confirmar { color: var(--rojo); font-weight: 600; }
+.grupo-fecha { font-size: .75rem; color: var(--tenue); padding: .5rem .6rem .15rem; }
+
+.chat-principal { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.cabecera-chat { display: flex; align-items: center; gap: .6rem; padding: .6rem 24px; border-bottom: 1px solid var(--borde); }
+.titulo-conversacion { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tenue); font-size: .9rem; }
+#btn-historial, #btn-nueva-mini { flex-shrink: 0; }
+/* Barra lateral plegada (escritorio): el boton de nueva conversacion pasa a la cabecera */
+#btn-nueva-mini { display: none; }
+.vista.chat.plegada .historial { display: none; }
+.vista.chat.plegada #btn-nueva-mini { display: inline-block; }
+.pestanas .contador { position: static; display: inline-block; margin-left: .2rem; vertical-align: 1px; }
+.velo { display: none; }
+/* La columna del chat ocupa todo el ancho disponible, con un maximo legible */
+.columna-chat {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .6rem;
+  width: min(100%, 980px); margin: 0 auto; padding: 1rem 24px .75rem;
+}
+
+/* --- Bienvenida --- */
+.bienvenida { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; padding: 1rem 0; overflow-y: auto; }
+/* Centrado vertical que no recorta el principio cuando no cabe (movil) */
+.bienvenida > :first-child { margin-top: auto; }
+.bienvenida > :last-child { margin-bottom: auto; }
+.bienvenida h1 { font-size: 1.9rem; margin-top: .5rem; }
+.bienvenida > p { color: var(--tenue); max-width: 34rem; margin: 0 0 .75rem; font-size: 1.05rem; }
+.sello-marca { width: 56px; height: 56px; }
+/* Flex centrado: con 5 ejemplos la ultima fila no queda descolgada a la izquierda */
+.ejemplos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; width: 100%; max-width: 860px; }
+.ejemplos .ejemplo { flex: 1 1 220px; max-width: 272px; }
+.ejemplo {
+  display: grid; gap: .2rem; text-align: left; cursor: pointer; padding: .8rem .95rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: .75rem; box-shadow: var(--sombra);
+  transition: border-color .15s, transform .15s;
+}
+.ejemplo:hover { border-color: var(--acento); transform: translateY(-1px); }
+.ejemplo b { color: var(--acento); }
+.ejemplo i { font-style: normal; font-size: 1.3rem; line-height: 1; margin-bottom: .2rem; }
+.garantias { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .6rem; }
+.garantias li {
+  font-size: .82rem; font-weight: 600; color: var(--acento); background: var(--acento-suave);
+  padding: .25rem .7rem; border-radius: 999px; display: inline-flex; gap: .35rem; align-items: center;
+}
+.ejemplo span {
+  font-size: .85rem; color: var(--tenue);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 2.9em;
+}
+
+/* --- Mensajes --- */
+.mensajes { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding: .25rem .25rem 1rem 0; }
+.mensaje { display: flex; gap: .75rem; align-items: flex-start; }
+.mensaje.usuario { justify-content: flex-end; }
+.mensaje.usuario .avatar { display: none; }
+.mensaje.usuario .contenido {
+  flex: 0 1 auto; max-width: min(85%, 640px); background: var(--burbuja-usuario); color: var(--burbuja-usuario-texto);
+  padding: .55rem .9rem; border-radius: 1rem 1rem .25rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.avatar { width: 2rem; height: 2rem; flex-shrink: 0; display: grid; place-items: center; }
+.avatar img { width: 2rem; height: 2rem; }
+.mensaje.asistente .contenido {
+  flex: 1; min-width: 0; background: var(--superficie); border: 1px solid var(--borde); border-radius: .25rem 1rem 1rem 1rem;
+  padding: .8rem 1rem; box-shadow: var(--sombra);
+}
+.contenido .texto p { margin: 0 0 .55rem; overflow-wrap: anywhere; }
+.contenido .texto p:last-child { margin-bottom: 0; }
+.contenido .texto ul { margin: 0 0 .55rem; padding-left: 1.2rem; }
+.contenido .texto strong { color: var(--acento); }
+@keyframes giro { to { transform: rotate(360deg); } }
+
+/* Pasos en vivo: lo que el asistente esta haciendo, con ✓ al terminar cada uno */
+.pasos-vivo { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: .92rem; }
+.pasos-vivo li { display: flex; align-items: center; gap: .55rem; color: var(--tenue); animation: aparece .25s ease; }
+.pasos-vivo li.en-curso { color: var(--texto); font-weight: 600; }
+.marca-paso { width: 1rem; height: 1rem; flex-shrink: 0; display: grid; place-items: center; font-size: .75rem; font-weight: 800; border-radius: 50%; }
+.en-curso .marca-paso { border: 2px solid var(--borde); border-top-color: var(--acento); animation: giro .8s linear infinite; }
+.hecho .marca-paso { background: var(--ok-fondo); color: var(--ok); }
+.hecho .marca-paso::before { content: "✓"; }
+.aviso .marca-paso { background: var(--alerta-fondo); color: var(--alerta); }
+.aviso .marca-paso::before { content: "!"; }
+@keyframes aparece { from { opacity: 0; transform: translateY(3px); } }
+
+/* Pie de la respuesta: etiqueta compacta + acciones */
+.pie-respuesta { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; padding-top: .6rem; border-top: 1px solid var(--borde); }
+.sello { font-size: .82rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; margin-right: auto; }
+.sello.ok { color: var(--ok); background: var(--ok-fondo); }
+.sello.alerta { color: var(--alerta); background: var(--alerta-fondo); }
+.leer, .ver-detalle {
+  background: none; border: 1px solid var(--borde); border-radius: 999px; cursor: pointer;
+  font-size: .82rem; padding: .2rem .7rem; color: var(--tenue);
+}
+.ver-detalle { color: var(--acento); border-color: transparent; background: var(--acento-suave); font-weight: 600; }
+.leer:hover, .ver-detalle:hover { border-color: var(--acento); color: var(--acento); }
+.leer[aria-pressed="true"] { color: var(--acento); border-color: var(--acento); }
+
+/* --- Tarjetas de producto --- */
+.productos { display: grid; gap: .6rem; margin-top: .8rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.producto {
+  border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: .6rem;
+  padding: .7rem .85rem; background: var(--superficie); display: grid; gap: .3rem;
+}
+.producto.agotado { border-left-color: var(--rojo); }
+.producto-cab { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.producto .grado { font-size: 1.25rem; font-weight: 800; color: var(--acento); letter-spacing: -.01em; }
+.producto .tipo { font-weight: 600; }
+.producto .id { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .75rem; color: var(--tenue); }
+.producto .medidas { font-size: .88rem; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.stock-linea { display: flex; align-items: center; gap: .45rem; font-variant-numeric: tabular-nums; }
+.stock-linea .punto { width: .55rem; height: .55rem; border-radius: 50%; background: var(--verde); flex-shrink: 0; }
+.agotado .stock-linea .punto { background: var(--rojo); }
+.agotado .stock-linea b { color: var(--rojo); }
+.chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+.chips span { font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; background: var(--lateral); color: var(--tenue); }
+.producto form { display: grid; gap: .4rem; margin-top: .4rem; }
+.sin-stock { margin-top: .7rem; display: grid; gap: .4rem; justify-items: start; }
+
+/* --- Cajon de detalle ("Cómo se ha llegado a la respuesta") --- */
+.velo-cajon:not([hidden]) { position: fixed; inset: 0; z-index: 25; background: rgba(10, 14, 25, .35); }
+.cajon {
+  position: fixed; z-index: 26; top: 0; right: 0; bottom: 0; width: min(100vw, 600px);
+  background: var(--superficie); box-shadow: var(--sombra-alta); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top); animation: entra .2s ease;
+}
+@keyframes entra { from { transform: translateX(24px); opacity: 0; } }
+.cajon-cabecera { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .9rem 20px; border-bottom: 1px solid var(--borde); }
+.cajon-cuerpo { flex: 1; overflow-y: auto; padding: 1rem 20px calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: .6rem; }
+.cajon-cuerpo h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); margin-top: .75rem; }
+.metricas { font-size: .85rem; color: var(--tenue); margin: 0; }
+.leyenda { font-size: .85rem; color: var(--tenue); margin: -.35rem 0 0; }
+.tabla-envoltorio { overflow-x: auto; border: 1px solid var(--borde); border-radius: .5rem; }
+table.tabla { border-collapse: collapse; width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: .35rem .6rem; border-bottom: 1px solid var(--borde); white-space: nowrap; text-align: left; }
+.tabla th { font-weight: 600; color: var(--tenue); background: var(--lateral); }
+.tabla td.num, .tabla th.num { text-align: right; }
+.tabla tr:last-child td { border-bottom: 0; }
+.detalle-producto { font-size: .9rem; }
+.detalle-producto ul { margin: .15rem 0 0; padding-left: 1.2rem; }
+.paso { border: 1px solid var(--borde); border-radius: .5rem; padding: .7rem .9rem; display: grid; gap: .3rem; font-size: .92rem; }
+.paso .cabecera-paso { font-weight: 600; }
+.paso .cabecera-paso .ms { font-weight: 400; color: var(--tenue); }
+.paso .aviso-paso { font-size: .82rem; color: var(--tenue); }
+.paso details summary { cursor: pointer; color: var(--tenue); font-size: .85rem; }
+.paso details summary:hover { color: var(--acento); }
+.paso pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; font-size: .78rem; margin: .35rem 0 0; max-height: 18rem; overflow: auto;
+  background: var(--codigo-fondo); padding: .5rem .6rem; border-radius: .4rem;
+}
+
+/* --- Barra de voz --- */
+.barra-voz {
+  display: flex; align-items: center; gap: .6rem; padding: .4rem .5rem .4rem .8rem; border-radius: .75rem;
+  background: var(--acento-suave); border: 1px solid var(--acento);
+}
+.estado-voz { flex: 1; font-weight: 600; color: var(--acento); font-size: .9rem; }
+.onda { display: inline-flex; gap: 3px; align-items: center; height: 1rem; }
+.onda i { width: 3px; height: 100%; background: var(--acento); border-radius: 2px; animation: onda 1s ease-in-out infinite; }
+.onda i:nth-child(2) { animation-delay: .15s; }
+.onda i:nth-child(3) { animation-delay: .3s; }
+.barra-voz.pausada .onda i { animation-play-state: paused; opacity: .5; }
+@keyframes onda { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+
+/* --- Entrada --- */
+.entrada {
+  display: flex; gap: .5rem; align-items: flex-end; padding: .45rem; border-radius: .9rem;
+  background: var(--superficie); border: 1px solid var(--borde); box-shadow: var(--sombra);
+  margin-bottom: env(safe-area-inset-bottom);
+}
+.entrada textarea { resize: none; max-height: 40vh; background: transparent; border: 0; font-size: 16px; }
+/* El texto de ayuda nunca parte en dos lineas: si no cabe, se corta con "…". 16px evita
+   ademas el zoom automatico de iOS al tocar la caja. */
+.entrada textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entrada textarea:focus { border: 0; }
+.entrada:focus-within { border-color: var(--acento); }
+
+/* --- Listas: ofertas, avisos, notificaciones --- */
+.lista { display: grid; gap: .5rem; overflow-y: auto; }
+.fila { background: var(--superficie); border: 1px solid var(--borde); border-radius: .6rem; padding: .65rem .85rem; display: grid; gap: .15rem; box-shadow: var(--sombra); }
+.fila .meta { font-size: .8rem; color: var(--tenue); }
+
+.flotante {
+  position: fixed; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--texto); color: var(--fondo); padding: .6rem 1rem; border-radius: .5rem; max-width: calc(100% - 32px);
+  box-shadow: var(--sombra-alta); z-index: 30;
+}
+
+/* --- Micrófono --- */
+.btn-voz { padding: .45rem .7rem; line-height: 1.5; }
+.btn-voz.escuchando { background: var(--rojo); border-color: var(--rojo); color: #fff; animation: latido 1.2s ease-in-out infinite; }
+@keyframes latido { 50% { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .btn-voz.escuchando, .en-curso .marca-paso, .pasos-vivo li, .onda i, .cajon { animation: none; }
+  .ejemplo:hover { transform: none; }
+}
+
+/* --- Movil: la barra lateral se convierte en panel deslizante --- */
+@media (max-width: 760px) {
+  .vista.chat.plegada .historial { display: flex; }   /* en movil siempre es panel deslizante */
+  #btn-nueva-mini { display: inline-block; }
+  .cabecera-chat { padding: .5rem 16px; }
+  .columna-chat { padding: .75rem 16px .5rem; }
+  .bienvenida h1 { font-size: 1.45rem; }
+  .ejemplos .ejemplo { max-width: none; }
+  .garantias li { font-size: .75rem; }
+  .mensaje.asistente .avatar { display: none; }
+  .historial {
+    position: fixed; z-index: 20; top: 0; bottom: 0; left: 0; width: min(85vw, 300px);
+    padding-top: calc(1rem + env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom);
+    transform: translateX(-100%); transition: transform .2s ease;
+  }
+  .historial.abierto { transform: none; box-shadow: var(--sombra-alta); }
+  .velo:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.35); }
+  .conversacion .borrar { opacity: 1; }   /* sin raton no hay hover */
+  .separador, .nombre-app { display: none; }
+  .logo { height: 20px; }
+  /* Con el teclado abierto no hace falta el hueco de la barra de inicio del iPhone. */
+  .entrada:focus-within { margin-bottom: 0; }
+}
+
+/* --- Pregunta desde una imagen --- */
+.chat-principal { position: relative; }
+.chat-principal.soltando::after {
+  content: "Suelta aquí la imagen o el PDF\A Lo leo y te respondo según lo que pone";
+  white-space: pre-line; position: absolute; inset: .75rem; z-index: 12; pointer-events: none;
+  display: grid; place-items: center; text-align: center; font-size: 1.15rem; font-weight: 700; line-height: 1.8;
+  color: var(--acento); background: color-mix(in srgb, var(--superficie) 88%, transparent);
+  border: 3px dashed var(--acento); border-radius: 1rem;
+}
+.adjunto { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.chip-adjunto {
+  display: flex; align-items: center; gap: .5rem; padding: .3rem .4rem .3rem .3rem; max-width: 260px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: .6rem; box-shadow: var(--sombra);
+}
+.chip-adjunto img, .chip-adjunto .adjunto-icono { width: 44px; height: 44px; object-fit: cover; border-radius: .4rem; flex-shrink: 0; }
+.adjunto-icono { display: grid; place-items: center; font-size: 1.5rem; background: var(--lateral); }
+.nombre-adjunto { font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.chip-adjunto .enlace { color: var(--tenue); text-decoration: none; }
+/* En la burbuja del usuario */
+.adjuntos-mensaje { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .35rem; }
+.adjuntos-mensaje img { max-width: 220px; max-height: 160px; border-radius: .6rem; display: block; }
+.chip-pdf { background: rgba(255, 255, 255, .18); padding: .2rem .6rem; border-radius: .5rem; font-size: .88rem; }
+
+/* --- Boton "+" y su menu --- */
+.mas { position: relative; flex-shrink: 0; }
+#btn-mas { font-size: 1.15rem; font-weight: 700; }
+.menu-mas {
+  position: absolute; bottom: calc(100% + .5rem); left: 0; z-index: 15; min-width: 290px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: .75rem; box-shadow: var(--sombra-alta);
+  padding: .35rem; display: grid; gap: 2px;
+}
+.menu-mas button {
+  display: flex; align-items: center; gap: .6rem; width: 100%; text-align: left; background: none; border: 0;
+  padding: .55rem .7rem; border-radius: .5rem; cursor: pointer; font-size: .95rem;
+}
+.menu-mas button:hover, .menu-mas button:focus-visible { background: var(--acento-suave); color: var(--acento); outline: none; }
+.menu-mas small { color: var(--tenue); margin-left: auto; font-size: .75rem; }
+.menu-mas .solo-tactil { display: none; }
+.tactil .menu-mas .solo-tactil { display: flex; }
+
+/* --- Webcam (ordenador) --- */
+.webcam { position: fixed; inset: 0; z-index: 40; background: rgba(10, 14, 25, .85); display: grid; place-items: center; gap: 1rem; padding: 16px; align-content: center; }
+.webcam video { max-width: min(100%, 900px); max-height: 70vh; border-radius: .75rem; background: #000; }
+.webcam-botones { display: flex; gap: .75rem; justify-content: center; }
+
+/* --- Texto del modelo: titulos y tablas --- */
+.contenido .texto h4 { margin: .5rem 0 .35rem; font-size: 1rem; }
+.contenido .texto .tabla-envoltorio { margin: 0 0 .6rem; }
+
+/* Visitante y cliente: contador de consultas, tarjeta de limite y peticion de precio */
+.contador-consultas { margin: 0; padding: .3rem 0; font-size: .85rem; color: var(--tenue); text-align: center; }
+.tarjeta-limite { margin-top: .6rem; display: grid; gap: .6rem; }
+.opciones-limite { display: flex; gap: .5rem; flex-wrap: wrap; }
+.form-contacto { display: grid; gap: .5rem; max-width: 380px; }
+.form-contacto .alerta-caja[hidden] { display: none; }
+.pedir-precio { margin-top: .5rem; display: grid; gap: .4rem; justify-items: start; }
+
+/* Sesion, contactos y alta de clientes */
+/* Iniciar sesion: panel blanco anclado al boton de la cabecera, como el de ayuda */
+.panel-login {
+  position: fixed; top: calc(3.6rem + env(safe-area-inset-top)); right: 16px; z-index: 23;
+  width: min(calc(100vw - 32px), 340px); display: grid; gap: .6rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 1rem; box-shadow: var(--sombra-alta);
+  padding: .9rem 1rem 1rem; animation: aparece .2s ease;
+}
+.panel-login[hidden] { display: none; }
+.panel-login .form-contacto { max-width: none; }
+.fila.contacto a { color: var(--acento); }
+.fila.contacto button { justify-self: start; margin-top: .3rem; }
+.clave-temporal { display: grid; gap: .5rem; justify-items: start; }
+.clave-temporal code { font-size: 1.05rem; user-select: all; background: var(--superficie); padding: .25rem .5rem; border-radius: .4rem; }
+.clave-temporal[hidden] { display: none; }
+#alta-cliente .form-contacto { max-width: 420px; }
+
+/* Aviso de privacidad bajo los formularios que piden datos personales */
+.nota-privacidad { font-size: .78rem; color: var(--tenue); margin: .25rem 0 0; max-width: 60ch; }
+
+.aviso-ia { margin: -.2rem 0 0; font-size: .75rem; line-height: 1.35; color: var(--tenue); text-align: center; }
+
+/* --- Ayuda: boton "?" y panel de contacto --- */
+/* La caja de texto y el boton de ayuda van en la misma linea */
+.fila-entrada { display: flex; align-items: flex-end; gap: .6rem; }
+.fila-entrada .entrada { flex: 1; min-width: 0; }
+.btn-ayuda {
+  flex-shrink: 0; margin-bottom: calc(.35rem + env(safe-area-inset-bottom));
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--acento); color: var(--acento-texto); font-size: 1.25rem; font-weight: 800;
+  box-shadow: var(--sombra-alta); transition: transform .15s, filter .15s;
+}
+.btn-ayuda:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.panel-ayuda {
+  position: fixed; right: 20px; bottom: calc(5.5rem + env(safe-area-inset-bottom)); z-index: 23;
+  width: min(calc(100vw - 32px), 380px); max-height: min(70vh, 620px); overflow-y: auto;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 1rem; box-shadow: var(--sombra-alta);
+  padding: .9rem 1rem 1rem; display: grid; gap: .85rem; animation: aparece .2s ease;
+}
+.ayuda-cabecera { display: flex; justify-content: space-between; align-items: center; }
+.ayuda-bloque { display: grid; gap: .4rem; }
+.ayuda-bloque + .ayuda-bloque { border-top: 1px solid var(--borde); padding-top: .8rem; }
+.ayuda-bloque h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); }
+.ayuda-contacto, .ayuda-uso { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font-size: .92rem; }
+.ayuda-contacto li { display: flex; gap: .5rem; align-items: baseline; overflow-wrap: anywhere; }
+.ayuda-contacto a { color: var(--acento); font-weight: 600; }
+.ayuda-uso li { padding-left: 1rem; position: relative; color: var(--texto); }
+.ayuda-uso li::before { content: "•"; position: absolute; left: .2rem; color: var(--acento); }
+@media (max-width: 760px) {
+  .btn-ayuda { width: 2.25rem; height: 2.25rem; font-size: 1.05rem; }
+  /* En el movil la fila es estrecha: botones mas compactos para que la caja de texto respire */
+  .fila-entrada { gap: .4rem; }
+  .fila-entrada .entrada { gap: .3rem; padding: .35rem; }
+  .fila-entrada .btn-voz { padding: .4rem .55rem; }
+  .fila-entrada #btn-enviar { padding: .4rem .7rem; }
+  .panel-ayuda { right: 16px; bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .panel-ayuda { animation: none; } .btn-ayuda:hover { transform: none; } }
+
+/* Consultas agotadas: aviso con el boton de registro siempre a mano, encima de la caja */
+.contador-consultas.agotado { display: flex; gap: .6rem; align-items: center; justify-content: center; flex-wrap: wrap; color: var(--texto, inherit); }
+.contador-consultas[hidden] { display: none; }
+
+/* =====================================================================================
+   Marca Acerinox (DESIGN.md): tipografia Maven Pro, esquinas rectas, cabecera marino y
+   filete naranja. Va al final a proposito: sobrescribe sin tocar las reglas de arriba,
+   para que los cambios del resto del equipo en este fichero se combinen sin conflictos.
+   ===================================================================================== */
+
+/* Maven Pro (Google Fonts, licencia OFL en fuentes/OFL-MavenPro.txt), autoalojada:
+   variable 400-900, subconjunto latino (español completo, € y ×). */
+@font-face {
+  font-family: "Maven Pro";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fuentes/MavenPro-latin.woff2") format("woff2");
+}
+body { font-family: "Maven Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1 { font-weight: 700; letter-spacing: -.03em; color: var(--acento); }
+h2 { font-weight: 600; letter-spacing: -.01em; }
+.bienvenida h1 { font-size: 1.875rem; line-height: 1.27; }
+
+/* Superficies del navegador con la marca: seleccion, cursor, foco y barras de desplazamiento */
+::selection { background: rgba(255, 156, 47, .35); color: inherit; }
+input, textarea { caret-color: var(--acento); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+* { scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
+/* Las pestañas se desplazan en horizontal si no caben, pero sin barra visible */
+.pestanas { scrollbar-width: none; overflow-y: hidden; }
+.pestanas::-webkit-scrollbar { display: none; }
+
+/* Esquinas: ver el bloque "Retoque visual" al final (redondeadas por decisión del 26/11 tarde). */
+
+/* Cabecera: banda marino a todo el ancho con el logotipo en blanco (Acerinox Direct) */
+.barra { background: var(--cabecera); color: var(--cabecera-texto); border-bottom: 0; }
+.barra .logo { filter: brightness(0) invert(1); }
+.barra .separador { background: rgba(255, 255, 255, .3); }
+.barra .nombre-app { color: rgba(255, 255, 255, .88); font-weight: 500; }
+.barra .chip { background: rgba(255, 255, 255, .14); color: var(--cabecera-texto); }
+.barra .enlace, .barra .icono { color: var(--cabecera-texto); }
+.barra .icono:hover { background: rgba(255, 255, 255, .12); }
+/* Botones de la cabecera: contorno blanco, como "Área cliente" de acerinox.com */
+.barra .secundario { background: transparent; border-color: rgba(255, 255, 255, .85); color: var(--cabecera-texto); font-weight: 500; }
+.barra .secundario:hover { background: rgba(255, 255, 255, .12); border-color: #fff; color: #fff; }
+.barra .primario { background: #fff; border-color: #fff; color: #2a2c74; }
+
+/* Pestañas: la activa se subraya con el naranja de la marca */
+.pestanas button { font-weight: 500; border-bottom-width: 3px; }
+.pestanas button[aria-selected="true"] { color: var(--acento); border-color: var(--naranja); font-weight: 600; }
+
+/* Botones: marino plano, sin brillo al pasar; "Enviar" lleva la flecha de acerinox.com */
+.primario { font-weight: 700; }
+.primario:hover { filter: none; background: var(--acento-hover); border-color: var(--acento-hover); }
+.secundario { color: var(--acento); }
+#btn-enviar { display: inline-flex; align-items: center; gap: .5rem; }
+#btn-enviar::after {
+  content: ""; width: 1.1em; height: .7em; flex-shrink: 0; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 14'%3E%3Cpath d='M0 7h20M14 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.btn-ayuda { box-shadow: none; }
+.btn-ayuda:hover { filter: none; background: var(--acento-hover); }
+
+/* Caja de consulta: borde fino; al escribir, borde marino de 2 px */
+.entrada:focus-within { box-shadow: inset 0 0 0 1px var(--acento); }
+
+/* Historial: la conversacion abierta se marca con fondo y peso, sin franja lateral */
+.conversacion[aria-current="true"] { box-shadow: none; background: var(--superficie); }
+.conversacion[aria-current="true"] .abrir { color: var(--acento); font-weight: 600; }
+.titulo-lateral, .cajon-cuerpo h4, .ayuda-bloque h3 { font-weight: 500; color: var(--acento); letter-spacing: .04em; }
+
+/* Bienvenida: chips cuadrados en gris de seccion */
+.garantias li { background: var(--codigo-fondo); color: var(--acento); font-weight: 500; }
+.ejemplo b { font-weight: 700; }
+
+/* Texto de las respuestas */
+.contenido .texto a { color: var(--enlace); text-underline-offset: 2px; }
+
+/* Tarjeta de bulto: sin franja lateral; un filete naranja de 1 px separa la
+   identificacion (grado, formato, id) de los datos, como en las noticias de acerinox.com */
+.producto, .producto.agotado { border-left: 1px solid var(--borde); padding: .8rem .95rem; gap: .4rem; }
+.producto-cab { padding-bottom: .45rem; border-bottom: 1px solid var(--naranja); }
+.producto .grado { font-weight: 700; letter-spacing: -.02em; }
+.producto .tipo { font-weight: 500; }
+.producto .id { font-family: inherit; font-weight: 500; font-size: .8125rem; color: var(--acento); font-variant-numeric: tabular-nums; }
+.chips span { background: var(--codigo-fondo); }
+/* Bulto que hay que transformar: franja marino con la ruta en naranja (naranja como texto
+   solo sobre marino, 6,5:1), como los bloques destacados de acerinox.com */
+.transformacion {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem;
+  background: var(--acento); color: #fff; padding: .45rem .65rem; font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.transformacion .ruta { color: var(--naranja); font-weight: 700; }
+.transformacion .cambio { font-weight: 600; }
+.transformacion .extra { color: rgba(255, 255, 255, .82); font-size: .8125rem; }
+/* Pendiente de confirmar con Acerinox (no esta en el Word): sin el peso del marino */
+.transformacion.pendiente { background: var(--superficie); color: var(--texto); border: 1px dashed var(--tenue); }
+.transformacion.pendiente .ruta { color: var(--acento); }
+.transformacion.pendiente .extra { color: var(--tenue); }
+
+/* Las tarjetas no se estiran por la de al lado: cada una ocupa su contenido, arriba */
+.productos { align-items: start; }
+.producto { align-content: start; }
+
+/* Formulario de contacto (precio o llamada) a todo el ancho de la respuesta, bajo las tarjetas */
+.zona-contacto {
+  margin-top: .8rem; padding: .9rem 1rem 1rem; background: var(--lateral);
+  border-top: 1px solid var(--naranja); display: grid; gap: .6rem;
+}
+.cabecera-contacto { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.cabecera-contacto h4 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--acento); }
+.zona-contacto .form-contacto { max-width: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.zona-contacto .form-contacto :is(.primario, .alerta-caja, .nota-privacidad) { grid-column: 1 / -1; justify-self: start; }
+.zona-contacto input { background: var(--superficie); border-color: var(--borde); }
+.sin-stock p { margin: 0; }
+
+/* Pie de respuesta y cajon */
+.ver-detalle { font-weight: 600; }
+.tabla th { font-weight: 600; color: var(--acento); }
+
+/* Iconos de linea (sprite de index.html): heredan color y tamaño del texto */
+.ico {
+  width: 1.15em; height: 1.15em; flex-shrink: 0; vertical-align: -.2em;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+/* :where() pesa 0: alinea icono y texto sin pisar ningun display existente (botones que se
+   ocultan, como la fototeca en escritorio o "Nueva" con la barra lateral abierta) */
+:where(.leer, .ver-detalle, .sello, .garantias li, #btn-pausa-voz, .chip-pdf, [data-accion="foto"]) {
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+:where(.menu-mas button) { align-items: center; }
+:where(#btn-historial, #btn-mas, #btn-microfono, #btn-parar-voz, .icono, .conversacion .borrar, .chip-adjunto .enlace) {
+  display: inline-grid; place-items: center;
+}
+#btn-mas { font-size: 1rem; }
+.ver-detalle .ico { width: 1em; height: 1em; }
+.ejemplo i { color: var(--acento); }
+.ejemplo i .ico { width: 1.5rem; height: 1.5rem; stroke-width: 1.5; }
+.adjunto-icono .ico { width: 1.4rem; height: 1.4rem; }
+.ayuda-contacto .ico { color: var(--acento); align-self: center; }
+.ayuda-uso .ico { color: var(--acento); }
+
+/* Pantallas tactiles: objetivos de al menos 44 px */
+@media (max-width: 760px), (pointer: coarse) {
+  :is(.leer, .ver-detalle, #btn-historial, #btn-nueva-mini, #btn-mas, .btn-voz, #btn-enviar, .barra .secundario) {
+    min-height: 44px;
+  }
+  :is(#btn-historial, #btn-mas, .btn-voz) { min-width: 44px; }
+  .btn-ayuda { width: 44px; height: 44px; }
+  .conversacion .abrir, .conversacion .borrar { min-height: 44px; }
+}
+/* Movil: la caja de texto necesita el ancho; "Enviar" pierde la flecha y los huecos se ajustan */
+@media (max-width: 760px) {
+  #btn-enviar::after { display: none; }
+  .fila-entrada { gap: .3rem; }
+  .fila-entrada .entrada { gap: .25rem; padding: .3rem; }
+  :is(#btn-mas, .fila-entrada .btn-voz) { padding-left: 0; padding-right: 0; }
+  .fila-entrada #btn-enviar { padding: 0 .75rem; }
+}
+
+/* =====================================================================================
+   Retoque visual (26/11 tarde): esquinas redondeadas y sombras suaves sobre la marca,
+   pestaña activa en marino (el naranja de subrayado chocaba) y fila de envío alineada:
+   "+", micrófono, "Enviar" y "?" con la misma altura y sobre la misma línea.
+   ===================================================================================== */
+:root {
+  --radio: .6rem;
+  --radio-grande: .9rem;
+  --sombra: 0 1px 2px rgba(20, 21, 46, .06), 0 4px 14px rgba(20, 21, 46, .06);
+  --sombra-alta: 0 10px 30px rgba(20, 21, 46, .16);
+}
+
+/* Esquinas: botones, chips y campos con radio normal; tarjetas, burbujas y caja con radio grande */
+:is(code, .chip, .icono, .tarjeta, input, textarea, .primario, .secundario, .alerta-caja,
+    .conversacion, .conversacion .borrar, .garantias li, .sello, .leer, .ver-detalle, .chips span,
+    .paso, .paso pre, .barra-voz, .fila, .chip-adjunto, .chip-adjunto img, .chip-adjunto .adjunto-icono,
+    .adjuntos-mensaje img, .chip-pdf, .menu-mas button, .clave-temporal code, .transformacion) {
+  border-radius: var(--radio);
+}
+:is(.ejemplo, .mensaje.usuario .contenido, .mensaje.asistente .contenido, .producto, .tabla-envoltorio,
+    .entrada, .flotante, .menu-mas, .webcam video, .panel-login, .panel-ayuda, .zona-contacto) {
+  border-radius: var(--radio-grande);
+}
+.contador { border-radius: 999px; }
+.chat-principal.soltando::after { border-radius: var(--radio-grande); }
+
+/* Sombras suaves en lo que flota sobre el fondo */
+:is(.entrada, .producto, .ejemplo, .mensaje.asistente .contenido, .tarjeta, .fila) { box-shadow: var(--sombra); }
+:is(.panel-login, .panel-ayuda, .menu-mas, .flotante) { box-shadow: var(--sombra-alta); }
+.entrada:focus-within { box-shadow: var(--sombra), 0 0 0 2px var(--acento-suave); border-color: var(--acento); }
+.primario { box-shadow: 0 1px 2px rgba(20, 21, 46, .12); }
+
+/* Pestaña activa: subrayado marino, como el resto de la marca */
+.pestanas button[aria-selected="true"] { border-color: var(--acento); }
+
+/* Fila de envío: todo a 2,75 rem de alto y alineado por abajo con el borde de la caja */
+.entrada { align-items: flex-end; }
+.entrada textarea { min-height: 2.75rem; padding: .6rem .5rem; line-height: 1.5; }
+:is(#btn-mas, #btn-microfono, #btn-enviar) { height: 2.75rem; min-height: 2.75rem; padding-top: 0; padding-bottom: 0; }
+:is(#btn-mas, #btn-microfono) { width: 2.75rem; padding-left: 0; padding-right: 0; }
+#btn-enviar { padding-left: 1.1rem; padding-right: 1.1rem; }
+.btn-ayuda {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  margin-bottom: calc(.45rem + 1px + env(safe-area-inset-bottom));
+  box-shadow: var(--sombra);
+}
+@media (max-width: 760px) {
+  .btn-ayuda { width: 2.75rem; height: 2.75rem; margin-bottom: calc(.3rem + 1px + env(safe-area-inset-bottom)); }
+}
+
+/* Contactos: tarjetas en rejilla con avatar, motivo de color, medios con icono,
+   bultos como chips, resumen citado y pie con el estado */
+.lista-contactos { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; gap: .9rem; padding: 2px 2px 1rem; }
+.fila.contacto { gap: .65rem; padding: 1rem 1.1rem; border-radius: var(--radio-grande); transition: box-shadow .15s, transform .15s; }
+.fila.contacto:hover { box-shadow: var(--sombra-alta); transform: translateY(-1px); }
+.fila.contacto.atendido { opacity: .72; }
+.contacto-cab { display: flex; align-items: center; gap: .7rem; }
+.avatar {
+  flex-shrink: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--acento); color: #fff; font-weight: 700; font-size: 1.05rem;
+}
+.contacto-quien { display: grid; min-width: 0; flex: 1; line-height: 1.3; }
+.contacto-quien b { color: var(--acento); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contacto-quien .tenue { font-size: .85rem; }
+.chip.motivo { font-weight: 600; font-size: .75rem; }
+.chip.motivo-precio { background: var(--info-fondo); color: var(--info); }
+.chip.motivo-llamada { background: var(--ok-fondo); color: var(--ok); }
+.chip.motivo-registro { background: var(--acento-suave); color: var(--acento); }
+.contacto-medios { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .9rem; }
+.contacto-medios a { display: inline-flex; align-items: center; gap: .35rem; color: var(--acento); text-decoration: none; overflow-wrap: anywhere; }
+.contacto-medios a:hover { text-decoration: underline; }
+.contacto-bultos { display: flex; flex-wrap: wrap; gap: .3rem; }
+.contacto-bultos .chip { background: var(--codigo-fondo); color: var(--acento); font-weight: 600; font-variant-numeric: tabular-nums; }
+.contacto-resumen {
+  margin: 0; padding: .55rem .75rem; background: var(--fondo); border-left: 3px solid var(--acento);
+  border-radius: 0 var(--radio) var(--radio) 0; font-size: .88rem; color: var(--texto); white-space: pre-line;
+}
+.contacto-pie { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; padding-top: .55rem; border-top: 1px solid var(--borde); }
+.contacto-pie .estado { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--tenue); }
+.contacto-pie .estado.ok { color: var(--ok); }
+.contacto-pie .estado .punto { width: .5rem; height: .5rem; border-radius: 50%; background: var(--naranja); }
+.fila.contacto .contacto-pie button { margin: 0; }
+@media (max-width: 760px) { .lista-contactos { grid-template-columns: 1fr; } }

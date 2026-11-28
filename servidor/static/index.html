@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Asistente de inventario</title>
+  <meta name="description" content="Asistente de inventario comercial de acero inoxidable.">
+  <meta name="theme-color" content="#2a2c74">
+  <meta name="color-scheme" content="only light">
+  <link rel="preload" href="/fuentes/MavenPro-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/iconos/icono-192.png">
+  <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <!-- Iconos de linea (trazos de Lucide, licencia ISC): se usan con <svg class="ico"><use href="#i-..."/></svg>.
+       Un solo juego, mismo trazo y color del texto, en lugar de emojis (DESIGN.md). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-aviso" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3ZM12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.1a6 6 0 0 1-8.4-8.4l8.5-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.5a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+    <symbol id="i-documento" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-altavoz" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-seguir" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3Z"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></symbol>
+    <symbol id="i-herramienta" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/></symbol>
+    <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-olas" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+    <symbol id="i-tijeras" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 12 12M20 4 8.1 15.9M14.8 14.8 20 20"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+    <symbol id="i-prohibido" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  </svg>
+  <header class="barra">
+    <div class="marca">
+      <img class="logo" src="/iconos/logo.svg" alt="Asistente de inventario" width="104" height="26">
+      <span class="separador" aria-hidden="true"></span>
+      <span class="nombre-app">Asistente de inventario</span>
+    </div>
+    <div class="barra-derecha" id="zona-sesion"></div>
+  </header>
+  <div id="panel-login" class="panel-login" role="dialog" aria-label="Iniciar sesión" hidden></div>
+
+  <!-- Aplicacion -->
+  <main id="pantalla-app" hidden>
+    <nav class="pestanas" id="pestanas"></nav>
+
+    <section id="vista-chat" class="vista chat">
+      <!-- Barra lateral: nueva conversacion e historial. En el movil es un panel deslizante. -->
+      <aside id="historial" class="historial" aria-label="Conversaciones">
+        <button type="button" class="primario ancho" id="btn-nueva">Nueva conversación</button>
+        <h3 class="titulo-lateral">Conversaciones</h3>
+        <div id="lista-conversaciones" class="lista-conversaciones"></div>
+        <p class="nota-lateral">Todo producto citado se comprueba contra el inventario antes de mostrarse.</p>
+      </aside>
+      <div id="velo" class="velo" hidden></div>
+
+      <div class="chat-principal">
+        <div class="cabecera-chat">
+          <button type="button" class="secundario estrecho" id="btn-historial" aria-controls="historial" aria-expanded="true"
+                  title="Mostrar u ocultar las conversaciones" aria-label="Mostrar u ocultar las conversaciones"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <button type="button" class="secundario estrecho" id="btn-nueva-mini" title="Nueva conversación"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg> Nueva</button>
+          <span id="titulo-conversacion" class="titulo-conversacion">Nueva conversación</span>
+        </div>
+
+        <div class="columna-chat">
+          <div id="mensajes" class="mensajes" aria-live="polite"></div>
+          <p id="contador-consultas" class="contador-consultas" role="status" hidden></p>
+
+          <!-- Pantalla de bienvenida: solo con la conversacion vacia -->
+          <div id="chat-vacio" class="bienvenida">
+            <img class="sello-marca" src="/iconos/logo-redondo.svg" alt="" width="56" height="56">
+            <h1>¿Qué acero necesita?</h1>
+            <p>Pregunte por un material o una aplicación, o pegue un correo.
+              Solo le recomiendo productos que están en el inventario.</p>
+            <ul class="garantias" aria-label="Qué hace el asistente">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Comprobado contra el inventario</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-micro"/></svg> Pregunte por voz y escuche la respuesta</li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg> O haga una foto del pedido o de la etiqueta</li>
+            </ul>
+            <div id="ejemplos" class="ejemplos"></div>
+          </div>
+
+          <!-- Lectura en voz alta: siempre visible mientras habla, para poder pausarla -->
+          <div id="barra-voz" class="barra-voz" role="status" hidden>
+            <span class="onda" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="estado-voz" class="estado-voz">Leyendo el resumen</span>
+            <button type="button" class="secundario estrecho" id="btn-pausa-voz"><svg class="ico" aria-hidden="true"><use href="#i-pausa"/></svg> Pausar</button>
+            <button type="button" class="secundario estrecho" id="btn-parar-voz" aria-label="Parar la lectura"><svg class="ico" aria-hidden="true"><use href="#i-parar"/></svg></button>
+          </div>
+
+          <!-- Adjuntos listos para la proxima pregunta (fotos y PDF que lee el modelo) -->
+          <div id="adjunto" class="adjunto" hidden></div>
+          <div class="fila-entrada">
+          <form id="form-pregunta" class="entrada">
+            <!-- "+": adjuntar fotos o PDF. Los lee el modelo junto a la pregunta. -->
+            <div class="mas">
+              <button type="button" class="secundario btn-voz" id="btn-mas" aria-haspopup="menu" aria-expanded="false"
+                      aria-controls="menu-mas" title="Adjuntar una foto o un archivo" aria-label="Adjuntar"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg></button>
+              <div id="menu-mas" class="menu-mas" role="menu" hidden>
+                <button type="button" role="menuitem" data-entrada="archivo-foto"><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg> Hacer foto</button>
+                <button type="button" role="menuitem" data-entrada="archivo-galeria" class="solo-tactil"><svg class="ico" aria-hidden="true"><use href="#i-imagen"/></svg> Elegir de la fototeca</button>
+                <button type="button" role="menuitem" data-entrada="archivo-subir"><svg class="ico" aria-hidden="true"><use href="#i-clip"/></svg> Subir archivo <small>imagen o PDF</small></button>
+              </div>
+            </div>
+            <input type="file" id="archivo-foto" accept="image/*" capture="environment" hidden>
+            <input type="file" id="archivo-galeria" accept="image/*" multiple hidden>
+            <input type="file" id="archivo-subir" accept="image/*,application/pdf,.pdf" multiple hidden>
+            <textarea id="pregunta" rows="1" placeholder="Pregunte por un material, pegue un correo o adjunte un archivo"></textarea>
+            <button type="button" class="secundario btn-voz" id="btn-microfono" hidden
+                    title="Dictar la consulta" aria-label="Dictar la consulta" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-micro"/></svg></button>
+            <button type="submit" class="primario" id="btn-enviar">Enviar</button>
+          </form>
+            <!-- Ayuda junto a la caja de texto: contacto y "Hablar con un comercial" -->
+            <button type="button" id="btn-ayuda" class="btn-ayuda" aria-haspopup="dialog" aria-expanded="false"
+                    aria-controls="panel-ayuda" title="Ayuda y contacto" hidden>?</button>
+          </div>
+          <!-- Transparencia: siempre a la vista, no solo en la bienvenida -->
+          <p id="aviso-ia" class="aviso-ia">Responde un asistente de inteligencia artificial: puede equivocarse. Compruebe los datos antes de cerrar un pedido.</p>
+        </div>
+      </div>
+
+      <!-- Detalle de una respuesta: se abre con "Ver cómo se ha llegado". El servidor
+           solo manda el razonamiento a los roles que pueden verlo. -->
+      <div id="velo-cajon" class="velo-cajon" hidden></div>
+      <aside id="panel-razonamiento" class="cajon" role="dialog" aria-modal="true" aria-labelledby="titulo-cajon" hidden>
+        <div class="cajon-cabecera">
+          <h2 id="titulo-cajon">Cómo se ha llegado a la respuesta</h2>
+          <button type="button" class="icono" id="btn-cerrar-cajon" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+        </div>
+        <div id="contenido-razonamiento" class="cajon-cuerpo"></div>
+      </aside>
+    </section>
+
+    <section id="vista-avisos" class="vista" hidden>
+      <div class="cabecera-vista">
+        <h2 id="titulo-avisos">Avisos de reposición</h2>
+        <button id="btn-comprobar" class="secundario" hidden>Comprobar stock ahora</button>
+      </div>
+      <p class="tenue pequeno" id="nota-avisos"></p>
+      <div id="lista-avisos" class="lista"></div>
+    </section>
+
+    <section id="vista-notificaciones" class="vista" hidden>
+      <h2>Notificaciones</h2>
+      <div id="lista-notificaciones" class="lista"></div>
+    </section>
+
+    <section id="vista-contactos" class="vista" hidden>
+      <div class="cabecera-vista">
+        <h2>Contactos</h2>
+        <button type="button" id="btn-ver-todos" class="secundario">Ver todos</button>
+      </div>
+      <p class="tenue pequeno">Quién se ha registrado, ha pedido precio o quiere que le llame un comercial, con el resumen de lo que buscaba.</p>
+      <div id="lista-contactos" class="lista lista-contactos"></div>
+      <!-- Alta de clientes por el comercial: oculta en la interfaz (decisión del 26/11); la ruta /api/clientes sigue. -->
+      <div id="clave-temporal" class="alerta-caja alerta clave-temporal" role="status" hidden></div>
+    </section>
+  </main>
+
+  <!-- Ayuda: siempre a mano, abajo a la derecha. Datos de contacto de ejemplo (configurables)
+       y "Hablar con un comercial", que usa la misma peticion de contacto que "Pedir precio". -->
+  <aside id="panel-ayuda" class="panel-ayuda" role="dialog" aria-labelledby="titulo-ayuda" hidden>
+    <div class="ayuda-cabecera">
+      <h2 id="titulo-ayuda">¿Necesita ayuda?</h2>
+      <button type="button" class="icono" id="btn-cerrar-ayuda" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+    </div>
+    <section id="ayuda-comercial" class="ayuda-bloque">
+      <h3>Hablar con un comercial</h3>
+      <p class="tenue pequeno">Le llamamos o le escribimos. Le llega también un resumen de esta conversación.</p>
+      <div id="ayuda-comercial-zona"></div>
+    </section>
+    <section class="ayuda-bloque">
+      <h3>Contacto</h3>
+      <ul class="ayuda-contacto">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-telefono"/></svg> <a href="tel:+34900000000">900 000 000 (ejemplo)</a></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-ubicacion"/></svg> Dirección de la empresa (configurable)</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-correo"/></svg> <a href="#" rel="noopener">Formulario de contacto</a></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-herramienta"/></svg> <span>Soporte técnico de la web<br><a href="mailto:soporte@example.com">soporte@example.com</a></span></li>
+      </ul>
+    </section>
+    <section class="ayuda-bloque">
+      <h3>Cómo usar el asistente</h3>
+      <ul class="ayuda-uso">
+        <li>Pida el material con sus propias palabras: no hace falta saber la referencia técnica.</li>
+        <li>Pulse <svg class="ico" role="img" aria-label="micrófono"><use href="#i-micro"/></svg> para dictar o <svg class="ico" role="img" aria-label="más"><use href="#i-mas"/></svg> para adjuntar una foto o un PDF del pedido.</li>
+        <li>Todo producto citado se comprueba contra el inventario antes de mostrarse.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <div id="aviso-flotante" class="flotante" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Asistente de inventario de acero inoxidable",
+  "short_name": "Inventario",
+  "description": "Disponibilidad, alternativas y ofertas del inventario comercial.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2a2c74",
+  "icons": [
+    {"src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

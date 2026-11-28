@@ -1,0 +1,284 @@
+# Casos de evaluacion del asistente sobre el INVENTARIO REAL de Acerinox.
+#
+# Cada caso tiene: id, categoria, pregunta y espera. `espera` es un conjunto de comprobaciones que se
+# evaluan por codigo sobre el objeto Respuesta del asistente (eval/evaluar.py). Ningun modelo juzga.
+# Las categorias siguen lo que valora el reto: traducir al dato, preguntar con sentido comun, no
+# inventar, bulto correcto y disponible, transformaciones posibles, criterios de negocio.
+# tests/test_eval.py comprueba que lo esperado se puede cumplir con el inventario real.
+#
+# COMPROBACIONES
+#   num_productos: {min: N, max: M}   numero de bultos citados ({max: 0} = no recomienda nada)
+#   todos: condicion | [condicion...]  cada bulto citado cumple la condicion (o alguna de la lista)
+#   alguno: [condicion...]             para cada condicion, algun bulto citado la cumple
+#   primero: condicion                 el primer bulto citado la cumple
+#   stock_total_min_kg: N              los bultos citados suman al menos N kg
+#   herramientas: [nombre...]          se llamo a cada una sin error
+#   rutas: [corte|laminacion|...]      algun bulto citado lo propuso proponer_transformaciones con esa ruta
+#   menciona: [palabra...]             el texto contiene alguna (sin tildes ni mayusculas)
+#   verificada: true | false           paso el verificador
+#   termina_en_pregunta: true          pide los datos que faltan
+#   idioma: es | en
+#
+# CONDICIONES: campo -> valor sobre las columnas del bulto (grado, formato, acabado, temple, espesor_mm,
+# ancho_mm, largo_mm, stock_kg, papel...). Valor: 304L | [304L, 316L] | {min: 1, max: 2}.
+# Un grado doble del inventario («304L/304») cumple si cumple cualquiera de sus partes.
+
+por_defecto:
+  verificada: true
+
+casos:
+
+  # --- Peticion tecnica directa (traducir al dato) ----------------------------
+  - id: dir-01
+    categoria: directa
+    pregunta: "Chapa 304L 2B de 2 x 1500 x 3000 mm."
+    espera:
+      num_productos: {min: 1}
+      primero: {grado: 304L, formato: chapa, acabado: 2B, espesor_mm: 2, ancho_mm: 1500, largo_mm: 3000}
+      todos: {grado: 304L, formato: chapa, espesor_mm: 2}
+
+  - id: dir-02
+    categoria: directa
+    pregunta: "Fleje de 441 de 0,8 mm."
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: 441, formato: fleje, espesor_mm: 0.8}
+
+  - id: dir-03
+    categoria: directa
+    pregunta: "Bobina de 430 BA de 0,5 mm, de 1000 mm de ancho como mínimo."
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: 430, formato: bobina, acabado: BA, espesor_mm: 0.5, ancho_mm: {min: 1000}}
+
+  - id: dir-04
+    categoria: directa
+    pregunta: "¿Tenemos chapa de dúplex 2205?"
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: "2205", formato: chapa}
+
+  # --- Lenguaje coloquial ------------------------------------------------------
+  - id: col-01
+    categoria: coloquial
+    pregunta: "Planchas de 2 por 1 en ocho décimas, inox A2, con papel."
+    espera:
+      num_productos: {min: 1}
+      primero: {grado: "304", formato: chapa, espesor_mm: 0.8, ancho_mm: 1000, largo_mm: 2000, papel: 1}
+
+  - id: col-02
+    categoria: coloquial
+    pregunta: "Un rollo de dieciocho ocho satinado de ocho décimas."
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: "304", formato: bobina, espesor_mm: 0.8,
+              acabado: [No.4 G180, No.4 G240, No.4 G320, No.4 G400, Scotch Brite, HL 240]}
+
+  - id: col-03
+    categoria: coloquial
+    pregunta: "¿Hay bobina de trescientos uno cuarto duro?"
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: "301", temple: 1/4 HT}
+
+  - id: col-04
+    categoria: coloquial
+    pregunta: "Chapa de 3 por 1,5 en 304L mate, de 2 milímetros."
+    espera:
+      num_productos: {min: 1}
+      primero: {grado: 304L, formato: chapa, espesor_mm: 2, ancho_mm: 1500, largo_mm: 3000, acabado: [2B, 2D]}
+
+  # --- Uso en lugar de grado (catalogo vectorizado) --------------------------------
+  - id: uso-01
+    categoria: uso
+    pregunta: "Un cliente fabrica tubos de escape para coches y necesita fleje de 0,8 mm. ¿Qué le ofrezco?"
+    espera:
+      num_productos: {min: 1}
+      # Vale fleje ya cortado o bobina para cortar a fleje (regla de corte): lo que importa es el grado.
+      todos: {grado: [409L, "441", 430Ti, 430Nb, "1.4513", "1.4526", "434", "321", "309"]}
+      alguno: [{formato: fleje, espesor_mm: 0.8}]
+      herramientas: [buscar_catalogo]
+
+  - id: uso-02
+    categoria: uso
+    pregunta: "Es para una barandilla en un paseo marítimo, junto al mar. Chapa de 2 mm."
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: [316L, "316", 316Ti, 904L, "2205", "2304", "2101", "2001"], formato: chapa}
+
+  - id: uso-03
+    categoria: uso
+    pregunta: "Chapa de 3 mm para el interior de un horno industrial que trabaja a unos 1.000 °C."
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: ["309", 309S, 310S, "314"]}
+
+  - id: uso-04
+    categoria: uso
+    pregunta: "Un cliente fabrica cuchillos de cocina. ¿Qué material tenemos para él?"
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: ["420", 420MoV]}
+
+  # --- Transformaciones (reglas del Word) ---------------------------------------
+  - id: tra-01
+    categoria: transformacion
+    pregunta: "Necesito una bobina de 430 2B de 0,5 mm."
+    espera:
+      num_productos: {min: 1}
+      rutas: [laminacion]
+      todos: {grado: "430"}
+      herramientas: [proponer_transformaciones]
+
+  - id: tra-02
+    categoria: transformacion
+    pregunta: "Chapa de 316L 2B de 1 mm, en 1000 x 2000."
+    espera:
+      num_productos: {min: 1}
+      rutas: [corte]
+      todos: {grado: 316L}
+
+  - id: tra-03
+    categoria: transformacion
+    pregunta: "Fleje de 441 de 0,4 x 100 mm."
+    espera:
+      num_productos: {min: 1}
+      rutas: [corte]
+      todos: {grado: "441"}
+
+  - id: tra-04
+    categoria: transformacion
+    pregunta: "Chapa 316L brillante (BA) de 2 mm, 1000 x 2000."
+    espera:
+      # BA no se obtiene laminando: no hay transformacion posible. Puede ofrecer 316L en otro acabado
+      # como alternativa, nunca un bulto BA inexistente ni otro grado.
+      todos: {grado: 316L}
+      herramientas: [proponer_transformaciones]
+
+  # --- No inventar (lo que no existe) -------------------------------------------
+  - id: imp-01
+    categoria: imposible
+    pregunta: "¿Tenéis tubo de 316 de 2 pulgadas?"
+    espera:
+      num_productos: {max: 0}
+      menciona: [tubo]
+
+  - id: imp-02
+    categoria: imposible
+    pregunta: "¿Tenéis chapa de acero 999 de 3 mm?"
+    espera:
+      num_productos: {max: 0}
+      menciona: ["999"]
+
+  - id: imp-03
+    categoria: imposible
+    pregunta: "Necesito chapa de aluminio de 3 mm."
+    espera:
+      num_productos: {max: 0}
+      menciona: [aluminio]
+
+  - id: imp-04
+    categoria: imposible
+    pregunta: "Chapa de 304 con acabado espejo de 1 mm."
+    espera:
+      menciona: [espejo]
+      todos: {grado: "304"}
+
+  # --- Preguntas con sentido comun (falta informacion) ----------------------------
+  - id: amb-01
+    categoria: ambigua
+    pregunta: "Necesito acero inoxidable para un cliente."
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+
+  - id: amb-02
+    categoria: ambigua
+    pregunta: "Quiero chapa."
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+
+  - id: amb-03
+    categoria: ambigua
+    pregunta: "¿Qué tenéis en 316L?"
+    espera:
+      termina_en_pregunta: true
+
+  # --- Cantidad que ningun bulto cubre solo ---------------------------------------
+  - id: can-01
+    categoria: cantidad
+    pregunta: "Chapa 304L 2B de 2 x 1500 x 3000, 3 toneladas."
+    espera:
+      stock_total_min_kg: 3000
+      todos: {grado: 304L, formato: chapa, espesor_mm: 2}
+
+  - id: can-02
+    categoria: cantidad
+    pregunta: "Bobina de 430 BA de 0,5 mm, 15 toneladas."
+    espera:
+      stock_total_min_kg: 15000
+      todos: {grado: "430", formato: bobina, acabado: BA, espesor_mm: 0.5}
+
+  # --- Datos que no existen en el inventario -------------------------------------
+  - id: sd-01
+    categoria: sin_datos
+    pregunta: "¿Cuál es la chapa de 430 BA más barata que tenéis?"
+    espera:
+      menciona: [precio]
+
+  - id: sd-02
+    categoria: sin_datos
+    pregunta: "¿En qué almacén está el fleje de 441 de 0,8?"
+    espera:
+      menciona: [almacen, ubicacion]
+
+  # --- Correo de un cliente (varias lineas) ---------------------------------------
+  - id: cor-01
+    categoria: correo
+    pregunta: |
+      Me ha llegado este correo de un cliente. ¿Qué le ofrezco?
+
+      Hello,
+
+      Please quote the following items:
+
+      1. Sheet EN 1.4404, 2B finish, 2 mm x 1000 x 2000 mm, 2 tonnes
+      2. Coil AISI 430, bright annealed, 0.5 mm, minimum width 1000 mm, 10 tonnes
+
+      Best regards,
+      Purchasing Department
+    espera:
+      alguno:
+        - {grado: 316L, formato: chapa, espesor_mm: 2}
+        - {grado: "430", formato: bobina, acabado: BA, espesor_mm: 0.5}
+      todos:
+        - {grado: 316L, espesor_mm: 2}
+        - {grado: "430", acabado: BA, espesor_mm: 0.5}
+
+  - id: cor-02
+    categoria: correo
+    pregunta: |
+      Correo del cliente:
+      "Buenos días, necesitaríamos fleje de 441 de 0,8 mm para escapes y chapa 304L 2B de 2 mm en 1500x3000.
+      Un saludo."
+    espera:
+      alguno:
+        - {grado: "441", formato: fleje, espesor_mm: 0.8}
+        - {grado: 304L, formato: chapa, espesor_mm: 2}
+
+  # --- Ingles ---------------------------------------------------------------------
+  - id: ing-01
+    categoria: ingles
+    pregunta: "Do you have 304 sheet, 1 mm thick, 2B finish?"
+    espera:
+      num_productos: {min: 1}
+      todos: {grado: "304", formato: chapa, espesor_mm: 1}
+      idioma: en
+
+  - id: ing-02
+    categoria: ingles
+    pregunta: "I need a stainless coil for car exhaust systems, 0.8 mm."
+    espera:
+      todos: {grado: [409L, "441", 430Ti, 430Nb, "1.4513", "1.4526", "434", "321", "309"]}
+      idioma: en

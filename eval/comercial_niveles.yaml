@@ -1,0 +1,109 @@
+# La misma necesidad planteada por tres comerciales: tecnico, medio y basico.
+#   python -m eval.evaluar --casos eval/comercial_niveles.yaml --categoria basico
+#
+# Comprueban COMO responde (pregunta antes de recomendar, trato de usted, contacto con un
+# comercial) y que busca en el inventario. NO comprueban que bultos salen: falta calibrarlos con el inventario real.
+
+por_defecto: {verificada: true}
+casos:
+- id: mar-tecnico
+  categoria: tecnico
+  pregunta: Necesito 1.4404 según EN 10088-2, acabado 2B, e = 2 mm, en chapa, 1.000 kg para ambiente marino. ¿Disponibilidad?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: mar-medio
+  categoria: medio
+  pregunta: Me piden chapa 316L 2B de 2 mm, 1.000 kg, para barandillas en la costa. ¿Qué hay?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+# 26/11 (Luis): al comercial, aunque sea nuevo, se le da el argumento tecnico (PREN, Rp0.2)
+# explicado; por eso los casos basicos ya no prohiben esos terminos.
+- id: mar-basico
+  categoria: basico
+  previos:
+  - pregunta: Soy nuevo en ventas. Un cliente quiere unas planchas para barandillas junto al mar y no sé qué ofrecerle.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+  pregunta: Me dice que de 2 milímetros de grosor, unos 1.000 kilos y que no hace falta que brillen.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: laminar-tecnico
+  categoria: tecnico
+  pregunta: UNS S32205 en bobina, 2B, 1,50 mm, 20 t. ¿Hay a medida o se obtiene por laminación dentro de la reducción
+    admitida?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: laminar-medio
+  categoria: medio
+  pregunta: Un cliente me pide bobina 2205 2B de 1,5, 20 t. ¿Hay? Si no, ¿qué le doy?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: laminar-basico
+  categoria: basico
+  previos:
+  - pregunta: Un cliente me pide bobinas de acero para unos tanques de productos químicos y no sé qué tengo que
+      preguntarle.
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+  pregunta: Me contesta que es la 2205, acabado 2B, de 1,5 de grosor y 20 toneladas.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: sumar-tecnico
+  categoria: tecnico
+  pregunta: AISI 304 / EN 1.4301, bobina, acabado BA, 2,00 mm, 80 t sin cambio de acabado ni espesor. Detalle los
+    bultos.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: sumar-medio
+  categoria: medio
+  pregunta: Necesito 80 t de bobina 304 BA de 2 mm para un cliente, sin cambios. ¿Con qué bultos lo cubro?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: sumar-basico
+  categoria: basico
+  previos:
+  - pregunta: Tengo un cliente que quiere muchísimos rollos de acero brillante. ¿Qué le pido que me confirme?
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+  pregunta: Dice que es 304, acabado BA, de 2 mm, 80 toneladas, y que no admite cambios.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: horno-tecnico
+  categoria: tecnico
+  pregunta: Chapa refractaria para 1.050 °C en continuo, tipo EN 1.4845, e = 3 mm, 500 kg. ¿Stock?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: horno-medio
+  categoria: medio
+  pregunta: Un fabricante de hornos me pide chapa 310S de 3 mm, 500 kg. ¿Tenemos?
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]
+- id: horno-basico
+  categoria: basico
+  previos:
+  - pregunta: Un cliente fabrica hornos y quiere una chapa que no se queme. ¿Qué le pregunto?
+    espera:
+      num_productos: {max: 0}
+      termina_en_pregunta: true
+      no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+  pregunta: Dice que trabaja a 1.050 grados, que la quiere de 3 mm y unos 500 kilos.
+  espera:
+    no_menciona: [tienes, necesitas, puedes, te ofrezco, te recomiendo, te propongo]
+    herramientas: [buscar_stock]

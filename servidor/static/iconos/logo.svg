@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 39" role="img" aria-label="Asistente de inventario">
+  <circle cx="19.5" cy="19.5" r="16" fill="none" stroke="#2A2C74" stroke-width="4"/>
+  <rect x="17" y="10" width="5" height="19" rx="1" fill="#2A2C74"/>
+  <text x="44" y="26" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#2A2C74" letter-spacing=".5">INOX·IA</text>
+</svg>

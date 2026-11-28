@@ -1,0 +1,46 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Secretos: solo se sube la plantilla .env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+.databricks/
+
+# Logs y estado de servidores locales (el pid cambia en cada arranque)
+logs/
+*.log
+.server.pid
+
+# Resultados de cada evaluación: se generan y cambian en cada ejecución
+eval/resultados/
+
+# Editores
+.idea/
+.vscode/
+
+# Material del organizador del hackathon (no es nuestro)
+docs/organizacion/
+
+# Plan personal de trabajo: se queda en local, no se publica
+PROMPT.txt
+
+# Base de la aplicacion (usuarios, ofertas, avisos): se crea al arrancar el servidor
+data/app.db
+
+# Datos de Acerinox: NUNCA al repo (en Databricks estan en el volumen del equipo)
+data/raw/
+data/cache/
+data/vectores/
+*.zip
+*.pdf
+*.xlsx
+*.xls
+*.docx
+*.npz

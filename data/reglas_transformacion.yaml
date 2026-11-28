@@ -1,0 +1,52 @@
+# REGLAS DE TRANSFORMACION
+# ---------------------------------------------------------------------------------------------------
+# Las aplica asistente/transformaciones.py de forma determinista. `texto_original` es el resumen de cada
+# regla que el asistente cita al proponer una transformacion (trazabilidad).
+#
+# Version publica: los textos son un resumen propio del equipo, no la transcripcion del documento de
+# reglas que entrego la empresa del reto durante el hackathon (ese documento no se publica).
+# Lo que las reglas no precisaban se decidio de forma PRUDENTE y va marcado con (?).
+#
+# Nomenclatura: «B 160 2B 2x1550» = Bobina · ACX160 (304L) · acabado 2B · espesor x ancho;
+# chapa «2x1500x3000» = espesor x ancho x largo (mm). N1 = No.1.
+# Flejes y bobinas se tratan como bobinas (sin largo); el asistente llama fleje a las de < 300 mm.
+# ---------------------------------------------------------------------------------------------------
+
+corte:
+  id: CORTE
+  texto_original: >-
+    Corte. Se puede cortar tanto chapa como bobina. Una chapa puede cortarse a otra chapa más pequeña
+    (ancho x largo) o a fleje (ancho). Una bobina admite el corte a chapa o el corte a fleje.
+  # origen -> destinos permitidos. Nunca se agranda una medida ni cambia grado, acabado o espesor.
+  destinos:
+    chapa: [chapa, fleje]
+    bobina: [chapa, fleje, bobina]   # bobina mas estrecha: confirmado con el mentor (26/11)
+    fleje: [chapa, fleje]        # (?) un fleje es una bobina estrecha: se le aplica la regla de bobina
+  ejemplos:
+    - "Cortar una bobina B 160 2B 2x1550 para obtener chapa B 160 2B 2x1500x3000."
+    - "Cortar una bobina B 160 2B 2x1550 para obtener fleje B 160 2B 2x200."
+
+laminacion:
+  id: LAMINACION
+  texto_original: >-
+    Laminación. Solo sobre bobinas, para reducir el espesor. Una bobina 2B sigue siendo 2B y una bobina
+    No.1 pasa a 2B. Límite: el espesor tiene que reducirse entre un 50 % y un 75 %, ni más ni menos.
+  formatos_origen: [bobina, fleje]   # (?) fleje = bobina estrecha
+  acabados: {"2B": "2B", "No.1": "2B"}   # acabado de origen -> acabado resultante
+  reduccion_min: 0.50          # reduccion = 1 - espesor_final / espesor_origen
+  reduccion_max: 0.75
+  # Laminar y despues cortar: confirmado con el mentor el 26/11, es una propuesta firme.
+  encadenar_corte: true
+  ejemplos:
+    - "Laminar B 160 2B 4x1550 a B 160 2B 2x1550 (reducción del 50% del espesor)."
+    - "Laminar B 160 N1 8x1550 a B 160 2B 3x1550 (reducción del 62.5% del espesor)."
+
+sustitucion_dimensiones:
+  id: SUSTITUCION_DIMENSIONES
+  texto_original: >-
+    Sustitución de dimensiones. Sobre todo para chapas. Lo normal es servir las medidas exactas del
+    pedido; solo si no hay material disponible se pueden ofrecer otro ancho y largo, y siempre con el
+    mismo tipo de acero, el mismo acabado y el mismo espesor.
+  formatos: [chapa]            # (?) «sobre todo chapas»: de momento solo chapas
+  # Solo si falta disponibilidad: si hay exacto, corte o laminacion, no se propone.
+  solo_si_no_hay_otra: true
