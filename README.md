@@ -6,6 +6,8 @@ inoxidable («planchas de 2 por 1 en ocho décimas, inox A2, con papel») a espe
 laminación, cambio de medidas) según unas reglas de negocio. Si falta información, pregunta. Si algo no
 existe, lo dice: no inventa.
 
+> 🏆 **Proyecto ganador del reto de Acerinox en el IndesIAhack 2026.**
+
 Prototipo desarrollado en **48 horas** durante el hackathon **IndesIAhack 2026**.
 
 ---
@@ -30,13 +32,14 @@ con dos condiciones: **entender lo que pide el cliente** (incluido preguntar cua
 | **Organiza** | [IndesIA](https://www.indesia.org/), Asociación Industrial para el Impulso de la Economía del Dato y la IA |
 | **Lugar y fecha** | ETSIT, Universidad Politécnica de Madrid. 25 a 27 de noviembre de 2026 |
 | **Reto** | «Asistente inteligente de inventario comercial», propuesto por Acerinox |
-| **Equipo** | `hack-ac04` |
+| **Equipo** | `hack-ac04` (Agerox) |
+| **Resultado** | 🏆 Ganador del reto |
 | **Plataforma** | La que el organizador puso a disposición de los equipos: Azure, Databricks y modelos Claude en Microsoft Foundry |
 
 ### Equipo
 
-Adrián Martín Martínez · Alejandro De Jesús Ramírez · David García ·
-Diego Miguel · Luis Redrejo Santiago · Mauro San Agustín Alonso
+Adrián Martín Martínez · Alejandro De Jesús Ramírez · David García · Diego Miguel Navarro ·
+Luis Redrejo Santiago · Mauro San Agustín Alonso
 
 ## Qué hace
 
