@@ -38,8 +38,14 @@ con dos condiciones: **entender lo que pide el cliente** (incluido preguntar cua
 
 ### Equipo
 
-Adrián Martín Martínez · Alejandro De Jesús Ramírez · David García · Diego Miguel Navarro ·
-Luis Redrejo Santiago · Mauro San Agustín Alonso
+| Nombre | GitHub |
+|---|---|
+| Adrián Martín Martínez | [@adridata](https://github.com/adridata) |
+| Alejandro De Jesús Ramírez | [@zacdejesus](https://github.com/zacdejesus) |
+| David García | [@davidgrca](https://github.com/davidgrca) |
+| Diego Miguel Navarro | [@diegomn16](https://github.com/diegomn16) |
+| Luis Redrejo Santiago | [@luisredrejo](https://github.com/luisredrejo) |
+| Mauro San Agustín Alonso | [@msanagustin](https://github.com/msanagustin) |
 
 ## Qué hace
 
