@@ -41,10 +41,10 @@ con dos condiciones: **entender lo que pide el cliente** (incluido preguntar cua
 | Nombre | GitHub |
 |---|---|
 | Adrián Martín Martínez | [@adridata](https://github.com/adridata) |
-| Alejandro De Jesús Ramírez | [@zacdejesus](https://github.com/zacdejesus) |
+| Alejandro De Jesús Ramírez | |
 | David García | [@davidgrca](https://github.com/davidgrca) |
 | Diego Miguel Navarro | [@diegomn16](https://github.com/diegomn16) |
-| Luis Redrejo Santiago | [@luisredrejo](https://github.com/luisredrejo) |
+| Luis Redrejo Santiago | |
 | Mauro San Agustín Alonso | [@msanagustin](https://github.com/msanagustin) |
 
 ## Qué hace
